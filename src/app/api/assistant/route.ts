@@ -5,6 +5,7 @@ import type { Lang } from '@/lib/i18n';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
+export const maxDuration = 30;
 
 const LANGS: Lang[] = ['ru', 'kk', 'en'];
 const MODES = ['chat', 'plan', 'sim'] as const;

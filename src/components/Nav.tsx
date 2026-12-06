@@ -106,12 +106,12 @@ export function Nav() {
 
       <nav className="fixed inset-x-0 bottom-0 z-[1100] border-t border-white/[0.08] bg-forest-950/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md lg:hidden" aria-label="Quick">
         <div className="grid grid-cols-5">
-          {MOBILE_TABS.slice(0, 2).map((l) => <Tab key={l.href} {...l} active={path === l.href} label={t(l.key)} />)}
+          {MOBILE_TABS.slice(0, 2).map((l) => <Tab key={l.href} href={l.href} icon={l.icon} active={path === l.href} label={t(l.key)} />)}
           <Link href="/sos" className="flex flex-col items-center justify-center gap-0.5 py-2 text-[11px] font-bold text-signal">
             <span className="grid h-9 w-9 place-items-center rounded-full bg-signal text-white"><Icon name="phone" size={18} /></span>
             SOS
           </Link>
-          {MOBILE_TABS.slice(2).map((l) => <Tab key={l.href} {...l} active={path === l.href} label={t(l.key)} />)}
+          {MOBILE_TABS.slice(2).map((l) => <Tab key={l.href} href={l.href} icon={l.icon} active={path === l.href} label={t(l.key)} />)}
         </div>
       </nav>
     </>

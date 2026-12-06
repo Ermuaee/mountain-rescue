@@ -73,7 +73,7 @@ async function discoverModel(key: string): Promise<string | null> {
   const names = (data.models ?? [])
     .filter((m) => m.supportedGenerationMethods?.includes('generateContent'))
     .map((m) => m.name.replace(/^models\//, ''))
-    .filter((n) => /flash/.test(n) && !/(image|tts|audio|live|embedding|thinking|exp|preview|lite)/.test(n));
+    .filter((n) => /flash/.test(n) && !/(image|tts|audio|live|embedding|exp|preview|omni|transcribe)/.test(n));
   // Новейшая версия: сортировка по номеру версии в имени (gemini-3.0-flash > gemini-2.5-flash)
   names.sort((a, b) => {
     const va = parseFloat(a.match(/(\d+(?:\.\d+)?)/)?.[1] ?? '0');
@@ -96,31 +96,44 @@ async function generate(key: string, model: string, system: string, messages: Ch
   });
 }
 
+/** Порядок попыток: модель из GEMINI_MODEL, затем быстрые «lite»-модели. 404/429/503/таймаут — пробуем следующую. */
+const FALLBACK_MODELS = ['gemini-3.5-flash-lite', 'gemini-flash-lite-latest', 'gemini-flash-latest'];
+
 export async function callGemini(system: string, messages: ChatMsg[]): Promise<string> {
   const key = process.env.GEMINI_API_KEY;
   if (!key) throw new Error('NO_KEY');
-  const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), 25_000);
-  try {
-    let model = resolvedModel || process.env.GEMINI_MODEL || 'gemini-flash-latest';
-    let res = await generate(key, model, system, messages, ctrl.signal);
-    if (res.status === 404) {
-      const found = await discoverModel(key);
-      console.warn(`[assistant] model "${model}" not found, using "${found}"`);
-      if (!found) throw new Error('GEMINI_NO_MODEL');
-      model = found;
-      res = await generate(key, model, system, messages, ctrl.signal);
+  const candidates = [...new Set([resolvedModel, process.env.GEMINI_MODEL, ...FALLBACK_MODELS].filter(Boolean) as string[])];
+  const deadline = Date.now() + 26_000;
+  let lastErr = 'GEMINI_FAILED';
+  let discovered = false;
+
+  for (let i = 0; i < candidates.length && Date.now() < deadline - 2_000; i++) {
+    const model = candidates[i];
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), Math.min(12_000, deadline - Date.now()));
+    try {
+      const res = await generate(key, model, system, messages, ctrl.signal);
+      if (res.ok) {
+        const data = await res.json();
+        const text: string = (data?.candidates?.[0]?.content?.parts ?? []).map((p: { text?: string }) => p.text ?? '').join('').trim();
+        if (!text) { lastErr = 'GEMINI_EMPTY'; continue; }
+        resolvedModel = model;
+        return text;
+      }
+      lastErr = `GEMINI_HTTP_${res.status}`;
+      console.warn(`[assistant] ${model}: HTTP ${res.status}`, (await res.text()).slice(0, 200));
+      if (res.status === 400 || res.status === 401 || res.status === 403) break; // проблема с ключом — другие модели не помогут
+      if (res.status === 404 && !discovered && i === candidates.length - 1) {
+        discovered = true;
+        const found = await discoverModel(key);
+        if (found && !candidates.includes(found)) candidates.push(found);
+      }
+    } catch (e) {
+      lastErr = e instanceof Error ? e.message : String(e);
+      console.warn(`[assistant] ${model}: ${lastErr}`);
+    } finally {
+      clearTimeout(timer);
     }
-    if (!res.ok) {
-      console.error('[assistant] Gemini HTTP', res.status, (await res.text()).slice(0, 300));
-      throw new Error(`GEMINI_HTTP_${res.status}`);
-    }
-    resolvedModel = model;
-    const data = await res.json();
-    const text: string = (data?.candidates?.[0]?.content?.parts ?? []).map((p: { text?: string }) => p.text ?? '').join('').trim();
-    if (!text) throw new Error('GEMINI_EMPTY');
-    return text;
-  } finally {
-    clearTimeout(timer);
   }
+  throw new Error(lastErr);
 }

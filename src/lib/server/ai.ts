@@ -62,24 +62,60 @@ ${src}`;
 
 export type ChatMsg = { role: 'user' | 'assistant'; content: string };
 
+const API = 'https://generativelanguage.googleapis.com/v1beta';
+let resolvedModel: string | null = null; // кэш на время жизни функции
+
+/** Находит актуальную модель семейства Flash, если заданная в GEMINI_MODEL больше не существует (Google периодически их выводит). */
+async function discoverModel(key: string): Promise<string | null> {
+  const res = await fetch(`${API}/models?pageSize=200`, { headers: { 'x-goog-api-key': key } });
+  if (!res.ok) { console.error('[assistant] ListModels HTTP', res.status, (await res.text()).slice(0, 300)); return null; }
+  const data = (await res.json()) as { models?: { name: string; supportedGenerationMethods?: string[] }[] };
+  const names = (data.models ?? [])
+    .filter((m) => m.supportedGenerationMethods?.includes('generateContent'))
+    .map((m) => m.name.replace(/^models\//, ''))
+    .filter((n) => /flash/.test(n) && !/(image|tts|audio|live|embedding|thinking|exp|preview|lite)/.test(n));
+  // Новейшая версия: сортировка по номеру версии в имени (gemini-3.0-flash > gemini-2.5-flash)
+  names.sort((a, b) => {
+    const va = parseFloat(a.match(/(\d+(?:\.\d+)?)/)?.[1] ?? '0');
+    const vb = parseFloat(b.match(/(\d+(?:\.\d+)?)/)?.[1] ?? '0');
+    return vb - va || a.length - b.length;
+  });
+  return names[0] ?? null;
+}
+
+async function generate(key: string, model: string, system: string, messages: ChatMsg[], signal: AbortSignal) {
+  return fetch(`${API}/models/${encodeURIComponent(model)}:generateContent`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+    signal,
+    body: JSON.stringify({
+      systemInstruction: { parts: [{ text: system }] },
+      contents: messages.map((m) => ({ role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: m.content }] })),
+      generationConfig: { temperature: 0.3, maxOutputTokens: 1024 },
+    }),
+  });
+}
+
 export async function callGemini(system: string, messages: ChatMsg[]): Promise<string> {
   const key = process.env.GEMINI_API_KEY;
   if (!key) throw new Error('NO_KEY');
-  const model = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), 25_000);
   try {
-    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
-      signal: ctrl.signal,
-      body: JSON.stringify({
-        systemInstruction: { parts: [{ text: system }] },
-        contents: messages.map((m) => ({ role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: m.content }] })),
-        generationConfig: { temperature: 0.3, maxOutputTokens: 1024 },
-      }),
-    });
-    if (!res.ok) throw new Error(`GEMINI_HTTP_${res.status}`);
+    let model = resolvedModel || process.env.GEMINI_MODEL || 'gemini-flash-latest';
+    let res = await generate(key, model, system, messages, ctrl.signal);
+    if (res.status === 404) {
+      const found = await discoverModel(key);
+      console.warn(`[assistant] model "${model}" not found, using "${found}"`);
+      if (!found) throw new Error('GEMINI_NO_MODEL');
+      model = found;
+      res = await generate(key, model, system, messages, ctrl.signal);
+    }
+    if (!res.ok) {
+      console.error('[assistant] Gemini HTTP', res.status, (await res.text()).slice(0, 300));
+      throw new Error(`GEMINI_HTTP_${res.status}`);
+    }
+    resolvedModel = model;
     const data = await res.json();
     const text: string = (data?.candidates?.[0]?.content?.parts ?? []).map((p: { text?: string }) => p.text ?? '').join('').trim();
     if (!text) throw new Error('GEMINI_EMPTY');

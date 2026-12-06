@@ -1,0 +1,86 @@
+'use client';
+import dynamic from 'next/dynamic';
+import Link from 'next/link';
+import { useEffect, useState } from 'react';
+import { useApp } from '@/components/AppProvider';
+import { RouteFacts } from '@/components/RouteFacts';
+import { Button, Card, DataBadge, Page } from '@/components/ui';
+import { useRoutes } from '@/components/useRoutes';
+import { routeDesc, routeName } from '@/lib/routes';
+import { fetchWeather, weatherLabel, type WeatherData } from '@/lib/weather';
+import { saveTrip } from '@/lib/store';
+
+const MapView = dynamic(() => import('@/components/MapView'), { ssr: false, loading: () => <div className="h-[60vh] animate-pulse rounded-2xl bg-white/5" /> });
+
+export default function MapPage() {
+  const { t, lang, profile, toast } = useApp();
+  const { routes, source } = useRoutes();
+  const [selected, setSelected] = useState<string | null>(null);
+  const [w, setW] = useState<{ data: WeatherData; cached: boolean } | null>(null);
+  const [wErr, setWErr] = useState<string | null>(null);
+  const r = routes.find((x) => x.slug === selected) ?? null;
+
+  useEffect(() => {
+    if (!r) return;
+    setW(null); setWErr(null);
+    fetchWeather(r.lat, r.lng).then(setW).catch((e) => setWErr(String(e.message || e)));
+  }, [r]);
+
+  const add = async () => {
+    if (!r) return;
+    if (!profile) { toast(t('common.loginRequired')); return; }
+    try { await saveTrip({ route_slug: r.slug, planned_date: null, risk_score: null, risk_level: null, notes: null }); toast(t('plan.added')); }
+    catch (e) { toast(`${t('common.error')}: ${e instanceof Error ? e.message : e}`); }
+  };
+
+  return (
+    <Page title={t('nav.map')} badge={<DataBadge kind="demo" />}
+      subtitle={{ ru: 'Маркеры и пунктирные линии — схематичные демо-данные с примерными координатами, а не официальные GPS-треки. Подложка — OpenStreetMap.', kk: 'Белгілер мен үзік сызықтар — шамамен алынған координаталары бар сызбалық демо деректер, ресми GPS-тректер емес. Негіз — OpenStreetMap.', en: 'Markers and dashed lines are schematic demo data with approximate coordinates, not official GPS tracks. Base map: OpenStreetMap.' }[lang]}>
+      <div className="grid gap-4 lg:grid-cols-[1fr_360px]">
+        <div className="overflow-hidden rounded-2xl ring-1 ring-white/10">
+          <MapView routes={routes} selected={selected} onSelect={setSelected} names={(x) => routeName(x, lang)} />
+        </div>
+        <div className="space-y-3">
+          {!r && (
+            <Card>
+              <p className="mb-3 text-sm text-graphite-300">{source === 'db' ? 'Supabase' : 'Built-in'} · {routes.length}</p>
+              <ul className="space-y-1">
+                {routes.map((x) => (
+                  <li key={x.slug}>
+                    <button onClick={() => setSelected(x.slug)} className="flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm hover:bg-white/10">
+                      <span>{routeName(x, lang)}</span><span className="text-graphite-500">{x.difficulty}/5</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </Card>
+          )}
+          {r && (
+            <Card>
+              <button onClick={() => setSelected(null)} className="mb-2 text-xs text-glacier-300 hover:underline">← {t('nav.map')}</button>
+              <h2 className="font-display text-xl font-bold">{routeName(r, lang)}</h2>
+              <p className="mb-3 mt-1 text-sm text-graphite-300">{routeDesc(r, lang)}</p>
+              <RouteFacts r={r} />
+              <div className="mt-4 rounded-xl bg-white/5 p-3 text-sm">
+                {wErr && <p className="text-red-300">{t('common.error')}: {wErr}</p>}
+                {!w && !wErr && <p className="text-graphite-300">{t('common.loading')}</p>}
+                {w && (
+                  <>
+                    <div className="mb-1 flex items-center gap-2"><DataBadge kind={w.cached ? 'cached' : 'real'} /></div>
+                    <p className="text-lg font-semibold">{Math.round(w.data.current.temperature_2m)}°C · {weatherLabel(w.data.current.weather_code, lang)}</p>
+                    <p className="text-graphite-300">{t('weather.wind')}: {Math.round(w.data.current.wind_speed_10m)} km/h · {t('weather.gusts')}: {Math.round(w.data.current.wind_gusts_10m)} km/h</p>
+                  </>
+                )}
+              </div>
+              <div className="mt-4 flex flex-wrap gap-2">
+                <Link href={`/risk?route=${r.slug}`} className="rounded-xl bg-glacier-400 px-4 py-2.5 text-sm font-semibold text-forest-950">{t('risk.calc')}</Link>
+                <Link href={`/weather?route=${r.slug}`} className="rounded-xl bg-white/10 px-4 py-2.5 text-sm font-semibold ring-1 ring-white/15">{t('nav.weather')}</Link>
+                <Button variant="ghost" onClick={add}>{t('plan.add')}</Button>
+              </div>
+            </Card>
+          )}
+        </div>
+      </div>
+    </Page>
+  );
+}

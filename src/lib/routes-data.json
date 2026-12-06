@@ -1,0 +1,90 @@
+[
+  {
+    "slug": "medeu",
+    "name_ru": "Медеу — подъём на плотину", "name_kk": "Медеу — бөгетке көтерілу", "name_en": "Medeu — dam stairs",
+    "description_ru": "Короткий подъём по лестнице к селезащитной плотине над катком Медеу.",
+    "description_kk": "Медеу мұз айдынының үстіндегі сел бөгетіне баспалдақпен қысқа көтерілу.",
+    "description_en": "Short stair climb to the mudflow dam above the Medeu skating rink.",
+    "difficulty": 1, "max_elevation_m": 1800, "length_km": 2, "elevation_gain_m": 150, "duration_h": 1.5,
+    "lat": 43.1577, "lng": 77.0586,
+    "path": [[43.1577, 77.0586], [43.1545, 77.0605], [43.1515, 77.0635]],
+    "hazards": ["crowds", "weather"]
+  },
+  {
+    "slug": "kok-zhailau",
+    "name_ru": "Кок-Жайляу", "name_kk": "Көкжайлау", "name_en": "Kok-Zhailau plateau",
+    "description_ru": "Популярная тропа на высокогорное плато. Длинный набор высоты, грязь после дождя.",
+    "description_kk": "Биік таулы үстіртке апаратын танымал соқпақ. Жаңбырдан кейін балшық болады.",
+    "description_en": "Popular trail to a high plateau. Long climb, muddy after rain.",
+    "difficulty": 2, "max_elevation_m": 1950, "length_km": 12, "elevation_gain_m": 700, "duration_h": 5,
+    "lat": 43.1675, "lng": 76.9605,
+    "path": [[43.1675, 76.9605], [43.1560, 76.9720], [43.1450, 76.9850], [43.1380, 76.9990]],
+    "hazards": ["weather", "mud", "steep"]
+  },
+  {
+    "slug": "bao",
+    "name_ru": "Большое Алматинское озеро", "name_kk": "Үлкен Алматы көлі", "name_en": "Big Almaty Lake",
+    "description_ru": "Высокогорное озеро; часть маршрута — по дороге к обсерватории. Высота > 2500 м.",
+    "description_kk": "Биік таулы көл; маршруттың бір бөлігі обсерваторияға апаратын жолмен өтеді. Биіктігі 2500 м-ден асады.",
+    "description_en": "High-altitude lake; part of the route follows the road towards the observatory. Above 2,500 m.",
+    "difficulty": 2, "max_elevation_m": 2750, "length_km": 6, "elevation_gain_m": 300, "duration_h": 3,
+    "lat": 43.0507, "lng": 76.9853,
+    "path": [[43.0507, 76.9853], [43.0440, 76.9800], [43.0360, 76.9770]],
+    "hazards": ["altitude", "weather", "cold"]
+  },
+  {
+    "slug": "butakovka",
+    "name_ru": "Бутаковский водопад", "name_kk": "Бутаков сарқырамасы", "name_en": "Butakovka waterfall",
+    "description_ru": "Тропа по ущелью Бутаковка с переходами через ручьи.",
+    "description_kk": "Бутаков шатқалы бойымен бұлақтардан өтетін соқпақ.",
+    "description_en": "Trail along the Butakovka gorge with stream crossings.",
+    "difficulty": 2, "max_elevation_m": 1900, "length_km": 9, "elevation_gain_m": 500, "duration_h": 4,
+    "lat": 43.1880, "lng": 77.0450,
+    "path": [[43.1880, 77.0450], [43.1720, 77.0560], [43.1560, 77.0690]],
+    "hazards": ["river", "weather", "slippery"]
+  },
+  {
+    "slug": "alma-arasan",
+    "name_ru": "Алма-Арасан", "name_kk": "Алма-Арасан", "name_en": "Alma-Arasan",
+    "description_ru": "Ущелье с горячими источниками; длинная пологая тропа вдоль реки.",
+    "description_kk": "Ыстық бұлақтары бар шатқал; өзен бойымен ұзын жайпақ соқпақ.",
+    "description_en": "Gorge with hot springs; long gentle trail along the river.",
+    "difficulty": 2, "max_elevation_m": 1850, "length_km": 10, "elevation_gain_m": 400, "duration_h": 4,
+    "lat": 43.1150, "lng": 76.9050,
+    "path": [[43.1150, 76.9050], [43.1010, 76.9010], [43.0870, 76.8990]],
+    "hazards": ["river", "weather"]
+  },
+  {
+    "slug": "shymbulak-talgar",
+    "name_ru": "Шымбулак — перевал Талгар", "name_kk": "Шымбұлақ — Талғар асуы", "name_en": "Shymbulak — Talgar pass",
+    "description_ru": "Высокогорный район курорта. Зимой — лавиноопасные склоны вне трасс.",
+    "description_kk": "Курорттың биік таулы аймағы. Қыста трассадан тыс беткейлер көшкін қаупі бар.",
+    "description_en": "High-altitude resort area. In winter, slopes outside pistes are avalanche-prone.",
+    "difficulty": 3, "max_elevation_m": 3200, "length_km": 6, "elevation_gain_m": 900, "duration_h": 5,
+    "lat": 43.1286, "lng": 77.0811,
+    "path": [[43.1286, 77.0811], [43.1150, 77.0870], [43.1010, 77.0930]],
+    "hazards": ["altitude", "avalanche_winter", "weather", "cold", "steep"]
+  },
+  {
+    "slug": "furmanov",
+    "name_ru": "Пик Фурманова", "name_kk": "Фурманов шыңы", "name_en": "Furmanov peak",
+    "description_ru": "Длинный крутой подъём выше 3000 м. Требует хорошей подготовки и раннего старта.",
+    "description_kk": "3000 м-ден жоғары ұзақ әрі тік көтерілу. Жақсы дайындық пен ерте шығуды талап етеді.",
+    "description_en": "Long steep climb above 3,000 m. Needs good fitness and an early start.",
+    "difficulty": 3, "max_elevation_m": 3050, "length_km": 11, "elevation_gain_m": 1400, "duration_h": 7,
+    "lat": 43.1570, "lng": 77.0480,
+    "path": [[43.1570, 77.0480], [43.1480, 77.0420], [43.1380, 77.0360]],
+    "hazards": ["altitude", "steep", "weather", "avalanche_winter"]
+  },
+  {
+    "slug": "kumbel",
+    "name_ru": "Пик Кумбель", "name_kk": "Күмбел шыңы", "name_en": "Kumbel peak",
+    "description_ru": "Сложный высокогорный выход над Шымбулаком: скальные участки, снег до лета.",
+    "description_kk": "Шымбұлақтың үстіндегі күрделі биік таулы шығу: жартасты учаскелер, жазға дейін қар.",
+    "description_en": "Demanding alpine outing above Shymbulak: rocky sections, snow until summer.",
+    "difficulty": 4, "max_elevation_m": 3200, "length_km": 9, "elevation_gain_m": 1200, "duration_h": 7,
+    "lat": 43.1286, "lng": 77.0811,
+    "path": [[43.1286, 77.0811], [43.1180, 77.0750], [43.1080, 77.0700]],
+    "hazards": ["altitude", "steep", "rockfall", "avalanche_winter", "cold"]
+  }
+]

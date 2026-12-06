@@ -1,0 +1,23 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+
+body {
+  @apply bg-forest-950 text-white antialiased;
+  background-image:
+    radial-gradient(1200px 600px at 80% -10%, rgba(45, 212, 191, 0.12), transparent 60%),
+    radial-gradient(900px 500px at -10% 10%, rgba(26, 74, 60, 0.6), transparent 60%);
+  background-attachment: fixed;
+}
+
+.leaflet-container { background: #0c261f; border-radius: 1rem; font-family: inherit; }
+.leaflet-popup-content-wrapper, .leaflet-popup-tip { background: #1b1f22; color: #fff; }
+
+@media print {
+  body { background: #fff !important; }
+  body * { visibility: hidden; }
+  .print-area, .print-area * { visibility: visible; }
+  .print-area { position: absolute; left: 0; top: 0; width: 100%; }
+}

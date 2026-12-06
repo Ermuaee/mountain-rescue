@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useApp } from '@/components/AppProvider';
 import { Icon } from '@/components/Icon';
 import { Button, Card, Page } from '@/components/ui';
-import { askAI } from '@/lib/aiClient';
+import { askAI, cleanAIText } from '@/lib/aiClient';
 import { SOURCES } from '@/lib/safety';
 
 type Msg = { role: 'user' | 'assistant'; content: string; fallback?: { title: string; body: string }[]; note?: string };
@@ -30,7 +30,7 @@ export default function AssistantPage() {
     const history = next.map((m) => ({ role: m.role, content: m.content || '[built-in guidance was shown]' }));
     const r = await askAI(history, lang, 'chat');
     setMsgs((x) => [...x, r.kind === 'ai'
-      ? { role: 'assistant', content: r.text }
+      ? { role: 'assistant', content: cleanAIText(r.text) }
       : { role: 'assistant', content: '', fallback: r.entries, note: `${t('ai.fallback')} (${r.reason})` }]);
     setBusy(false);
   };

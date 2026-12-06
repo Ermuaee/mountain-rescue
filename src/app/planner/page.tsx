@@ -10,7 +10,7 @@ import { useRoutes } from '@/components/useRoutes';
 import { assessRisk, EQUIPMENT, LEVEL_COLORS, type Equipment, type RiskResult } from '@/lib/risk';
 import { routeName, type Route } from '@/lib/routes';
 import { fetchWeather } from '@/lib/weather';
-import { askAI, type AIReply } from '@/lib/aiClient';
+import { askAI, cleanAIText, type AIReply } from '@/lib/aiClient';
 import { saveTrip } from '@/lib/store';
 import { POINTS } from '@/lib/gamification';
 
@@ -90,7 +90,7 @@ export default function PlannerPage() {
           {list && (
             <Card>
               <Button variant="ghost" onClick={explain} disabled={aiBusy}>{aiBusy ? t('common.loading') : t('plan.explain')}</Button>
-              {ai?.kind === 'ai' && <p className="mt-3 whitespace-pre-wrap text-sm leading-relaxed">{ai.text}</p>}
+              {ai?.kind === 'ai' && <p className="mt-3 whitespace-pre-wrap text-sm leading-relaxed">{cleanAIText(ai.text)}</p>}
               {ai?.kind === 'fallback' && <p className="mt-3 text-sm text-orange-300">{t('ai.fallback')} ({ai.reason})</p>}
               <p className="mt-2 text-xs text-graphite-500">{t('ai.limits')}</p>
             </Card>

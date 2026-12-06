@@ -4,7 +4,7 @@ import { useCallback, useRef, useState } from 'react';
 import { useApp } from '@/components/AppProvider';
 import { Button, Card, Page } from '@/components/ui';
 import { CATEGORY_LABEL, harshen, pickNext, SCENARIOS, SIM_CHECKPOINTS, type Category, type Scenario, type WeatherPreset } from '@/lib/scenarios';
-import { askAI, type AIReply } from '@/lib/aiClient';
+import { askAI, cleanAIText, type AIReply } from '@/lib/aiClient';
 import { listSims, saveSim } from '@/lib/store';
 import { POINTS } from '@/lib/gamification';
 
@@ -156,7 +156,7 @@ export default function SimulatorPage() {
               <div className="mt-4 rounded-lg bg-white/5 p-4 text-sm">
                 <p className="mb-2 font-semibold">{t('sim.aiReview')}</p>
                 {reviewBusy && <p className="text-graphite-300">{t('common.loading')}</p>}
-                {review?.kind === 'ai' && <p className="whitespace-pre-wrap leading-relaxed">{review.text}</p>}
+                {review?.kind === 'ai' && <p className="whitespace-pre-wrap leading-relaxed">{cleanAIText(review.text)}</p>}
                 {review?.kind === 'fallback' && (
                   <>
                     <p className="mb-2 text-xs text-orange-300">{t('ai.fallback')} ({review.reason})</p>

@@ -21,3 +21,13 @@ export async function askAI(messages: { role: 'user' | 'assistant'; content: str
     return local('network');
   }
 }
+
+/** Убирает markdown-разметку из ответа модели: **жирный** → текст, "* пункт" → "• пункт". */
+export function cleanAIText(s: string) {
+  return s
+    .replace(/\*\*(.+?)\*\*/g, '$1')
+    .replace(/^\s*[*-]\s+/gm, '• ')
+    .replace(/^#{1,6}\s+/gm, '')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+}

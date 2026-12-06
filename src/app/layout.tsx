@@ -1,14 +1,14 @@
 import type { Metadata, Viewport } from 'next';
-import { Golos_Text, Unbounded } from 'next/font/google';
+import { Exo_2, Golos_Text } from 'next/font/google';
 import 'leaflet/dist/leaflet.css';
 import './globals.css';
 import { AppProvider } from '@/components/AppProvider';
 import { Footer, Nav } from '@/components/Nav';
 import { PWARegister } from '@/components/PWARegister';
 
-// Golos Text — гротеск, спроектированный для кириллицы (включая казахские буквы); Unbounded — широкий геометричный для заголовков
+// Golos Text — гротеск, спроектированный для кириллицы (включая казахские буквы); Exo 2 — техничный гротеск для заголовков (как шкалы приборов)
 const body = Golos_Text({ subsets: ['latin', 'cyrillic', 'cyrillic-ext'], variable: '--font-body', display: 'swap' });
-const display = Unbounded({ subsets: ['latin', 'cyrillic', 'cyrillic-ext'], variable: '--font-display', weight: ['500', '700'], display: 'swap' });
+const display = Exo_2({ subsets: ['latin', 'cyrillic', 'cyrillic-ext'], variable: '--font-display', weight: ['600', '700', '800'], display: 'swap' });
 
 export const metadata: Metadata = {
   title: 'Mountain Rescue AI — безопасность в горах Алматы',

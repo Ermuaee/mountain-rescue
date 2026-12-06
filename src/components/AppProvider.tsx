@@ -89,7 +89,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   return (
     <AppCtx.Provider value={{ lang, setLang, t, profile, loadingProfile, refreshProfile, signOut, enterDemo, reward, toast, online }}>
       {children}
-      <div className="fixed bottom-4 right-4 z-[1000] flex flex-col gap-2" aria-live="polite">
+      <div className="fixed bottom-24 right-4 lg:bottom-4 z-[1200] flex flex-col gap-2" aria-live="polite">
         {toasts.map((x) => (
           <div key={x.id} className="animate-rise rounded-xl bg-graphite-900/95 px-4 py-3 text-sm text-white shadow-lg ring-1 ring-glacier-400/40">{x.text}</div>
         ))}

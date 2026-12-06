@@ -23,7 +23,7 @@ export function PWARegister() {
   return (
     <button
       onClick={async () => { await deferred.prompt(); await deferred.userChoice; setDeferred(null); }}
-      className="fixed bottom-4 left-4 z-[950] rounded-xl bg-glacier-400 px-4 py-2.5 text-sm font-semibold text-forest-950 shadow-lg hover:bg-glacier-300"
+      className="fixed bottom-24 left-4 lg:bottom-4 z-[1150] rounded-xl bg-glacier-400 px-4 py-2.5 text-sm font-semibold text-forest-950 shadow-lg hover:bg-glacier-300"
     >
       ⬇ {label}
     </button>

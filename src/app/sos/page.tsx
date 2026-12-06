@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useMemo, useState } from 'react';
 import { useApp } from '@/components/AppProvider';
+import { Icon } from '@/components/Icon';
 import { Button, Card, ErrorBox, Field, Page, inputCls } from '@/components/ui';
 import { POINTS } from '@/lib/gamification';
 
@@ -71,16 +72,16 @@ export default function SosPage() {
   return (
     <Page title={t('sos.title')} subtitle={t('sos.notSent')}>
       <div className="grid gap-4 lg:grid-cols-2">
-        <Card className="border-red-500/40">
-          <a href="tel:112" className="flex w-full items-center justify-center gap-3 rounded-2xl bg-red-600 py-6 text-2xl font-extrabold hover:bg-red-500">📞 {t('sos.call')}</a>
+        <Card tone="alert">
+          <a href="tel:112" className="flex w-full items-center justify-center gap-3 rounded-panel bg-signal py-6 font-display text-2xl font-bold text-white hover:brightness-110"><Icon name="phone" size={26} /> {t('sos.call')}</a>
           <p className="mt-3 text-xs text-graphite-300">{{ ru: '112 — единый номер экстренных служб в Казахстане. Звонок выполняет ваш телефон.', kk: '112 — Қазақстандағы бірыңғай шұғыл қызмет нөмірі. Қоңырауды телефоныңыз шалады.', en: '112 is the unified emergency number in Kazakhstan. Your phone places the call.' }[lang]}</p>
           <hr className="my-5 border-white/10" />
-          <p className="mb-3 text-sm text-graphite-300">🔒 {t('sos.consent')}</p>
-          <Button onClick={locate} disabled={busy} className="w-full">{busy ? t('common.loading') : `📍 ${t('sos.locate')}`}</Button>
+          <p className="mb-3 text-sm text-graphite-300">{t('sos.consent')}</p>
+          <Button onClick={locate} disabled={busy} className="w-full"><Icon name="pin" size={18} /> {busy ? t('common.loading') : t('sos.locate')}</Button>
           {err && <div className="mt-3"><ErrorBox>{err}</ErrorBox></div>}
           {f && (
-            <div className="mt-4 rounded-xl bg-white/5 p-4 font-mono text-sm">
-              <div className="text-lg font-bold">{f.lat.toFixed(5)}, {f.lng.toFixed(5)}</div>
+            <div className="mt-4 rounded-lg border border-white/10 p-4 text-sm">
+              <div className="tabular font-display text-xl font-bold">{f.lat.toFixed(5)}, {f.lng.toFixed(5)}</div>
               <div className="text-graphite-300">± {f.acc} m {f.alt != null && `· ${f.alt} m`} · {new Date(f.time).toLocaleTimeString()}</div>
               {!fix && <div className="mt-1 text-xs text-orange-300">{{ ru: 'Последняя сохранённая позиция', kk: 'Соңғы сақталған орын', en: 'Last saved position' }[lang]}</div>}
             </div>
@@ -102,7 +103,7 @@ export default function SosPage() {
             <div className="flex flex-wrap gap-2">
               <Button variant="ghost" onClick={copy} disabled={!message}>{copied ? `✓ ${t('sos.copied')}` : t('sos.copy')}</Button>
               <Button variant="ghost" onClick={share} disabled={!message}>{t('sos.share')}</Button>
-              <a href={message ? `sms:?&body=${encodeURIComponent(message)}` : undefined} aria-disabled={!message} className={`inline-flex items-center rounded-xl px-4 py-2.5 text-sm font-semibold ring-1 ring-white/15 ${message ? 'bg-white/5 hover:bg-white/10' : 'pointer-events-none opacity-50'}`}>{t('sos.sms')}</a>
+              <a href={message ? `sms:?&body=${encodeURIComponent(message)}` : undefined} aria-disabled={!message} className={`inline-flex items-center rounded-lg px-4 py-2.5 text-sm font-semibold ring-1 ring-white/15 ${message ? 'bg-white/5 hover:bg-white/10' : 'pointer-events-none opacity-50'}`}>{t('sos.sms')}</a>
             </div>
             <p className="text-xs text-orange-200">{t('sos.notSent')}</p>
           </div>

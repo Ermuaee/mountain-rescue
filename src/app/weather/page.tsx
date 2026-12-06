@@ -40,7 +40,7 @@ function WeatherInner() {
   })) : [];
 
   const stat = (label: string, value: string) => (
-    <div className="rounded-xl bg-white/5 p-3"><div className="text-xs text-graphite-300">{label}</div><div className="text-lg font-semibold">{value}</div></div>
+    <div className="rounded-lg bg-white/5 p-3"><div className="text-xs text-graphite-300">{label}</div><div className="text-lg font-semibold">{value}</div></div>
   );
 
   return (

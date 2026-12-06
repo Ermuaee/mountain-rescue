@@ -1,67 +1,108 @@
 'use client';
 import Link from 'next/link';
 import { useApp } from '@/components/AppProvider';
+import { ElevationProfile } from '@/components/ElevationProfile';
+import { Icon, type IconName } from '@/components/Icon';
 import type { Tri } from '@/lib/i18n';
 
-const FEATURES: { href: string; icon: string; title: Tri; text: Tri }[] = [
-  { href: '/planner', icon: '🧭', title: { ru: 'AI Route Planner', kk: 'AI Route Planner', en: 'AI Route Planner' }, text: { ru: 'Подбор маршрута по опыту, подготовке, снаряжению и реальной погоде.', kk: 'Тәжірибе, дайындық, жабдық және нақты ауа райы бойынша маршрут таңдау.', en: 'Route matching by experience, fitness, gear and live weather.' } },
-  { href: '/map', icon: '🗺️', title: { ru: 'Карта гор', kk: 'Тау картасы', en: 'Mountain map' }, text: { ru: 'Медеу, Шымбулак, Кок-Жайляу, БАО, Бутаковка, Алма-Арасан и другие.', kk: 'Медеу, Шымбұлақ, Көкжайлау, ҮАК, Бутаков, Алма-Арасан және т.б.', en: 'Medeu, Shymbulak, Kok-Zhailau, BAO, Butakovka, Alma-Arasan and more.' } },
-  { href: '/risk', icon: '📊', title: { ru: 'Анализ риска', kk: 'Тәуекел талдауы', en: 'Risk analysis' }, text: { ru: 'Прозрачная оценка: видно, откуда взялся каждый балл.', kk: 'Ашық баға: әр ұпайдың қайдан шыққаны көрінеді.', en: 'Transparent scoring: see where every point comes from.' } },
-  { href: '/weather', icon: '⛅', title: { ru: 'Погода', kk: 'Ауа райы', en: 'Weather' }, text: { ru: 'Реальный прогноз Open-Meteo для точек маршрутов.', kk: 'Маршрут нүктелері үшін Open-Meteo нақты болжамы.', en: 'Live Open-Meteo forecast for route points.' } },
-  { href: '/assistant', icon: '🤖', title: { ru: 'Rescue AI', kk: 'Rescue AI', en: 'Rescue AI' }, text: { ru: 'Помощник на Gemini с опорой на базу рекомендаций.', kk: 'Ұсыныстар базасына сүйенетін Gemini көмекшісі.', en: 'Gemini assistant grounded in a safety knowledge base.' } },
-  { href: '/simulator', icon: '🎮', title: { ru: '3D-симулятор', kk: '3D симулятор', en: '3D simulator' }, text: { ru: 'Пройди маршрут и прими решения в сложных ситуациях.', kk: 'Маршруттан өтіп, қиын жағдайларда шешім қабылда.', en: 'Hike a route and make decisions in tough situations.' } },
+const STEPS: { href: string; icon: IconName; title: Tri; text: Tri }[] = [
+  { href: '/weather', icon: 'cloud', title: { ru: 'Проверьте погоду в точке маршрута', kk: 'Маршрут нүктесіндегі ауа райын тексеріңіз', en: 'Check the weather on the route' }, text: { ru: 'Прогноз для высоты, а не для города: ветер, осадки, гроза, закат.', kk: 'Қала үшін емес, биіктік үшін болжам: жел, жауын, найзағай, күн бату.', en: 'A forecast for the altitude, not the city: wind, precipitation, storms, sunset.' } },
+  { href: '/risk', icon: 'gauge', title: { ru: 'Оцените риск', kk: 'Тәуекелді бағалаңыз', en: 'Assess the risk' }, text: { ru: 'Опыт, снаряжение, группа и время выхода — с объяснением каждого балла.', kk: 'Тәжірибе, жабдық, топ және шығу уақыты — әр ұпайдың түсіндірмесімен.', en: 'Experience, gear, group and start time — every point explained.' } },
+  { href: '/planner', icon: 'compass', title: { ru: 'Выберите маршрут по силам', kk: 'Шамаңызға сай маршрут таңдаңыз', en: 'Pick a route you can handle' }, text: { ru: 'Планировщик отсеет слишком длинные и сложные варианты.', kk: 'Жоспарлаушы тым ұзақ және күрделі нұсқаларды алып тастайды.', en: 'The planner filters out routes that are too long or hard.' } },
+  { href: '/sos', icon: 'phone', title: { ru: 'В пути держите SOS под рукой', kk: 'Жолда SOS-ты қолыңызда ұстаңыз', en: 'Keep SOS at hand on the trail' }, text: { ru: 'Координаты для 112 и инструкции, которые открываются без интернета.', kk: '112 үшін координаталар және интернетсіз ашылатын нұсқаулар.', en: 'Coordinates for 112 and guides that open offline.' } },
 ];
 
 export default function Home() {
   const { t, lang } = useApp();
   return (
     <main>
-      <section className="relative overflow-hidden">
-        {/* Иллюстрация гор (SVG). Фото можно добавить в /public/images/hero.jpg — см. README */}
-        <svg className="absolute inset-x-0 bottom-0 h-[70%] w-full" viewBox="0 0 1440 500" preserveAspectRatio="none" aria-hidden>
-          <defs>
-            <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#235f4d" /><stop offset="1" stopColor="#071a14" /></linearGradient>
-            <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#363c41" /><stop offset="1" stopColor="#121416" /></linearGradient>
-          </defs>
-          <path d="M0 330 L180 170 L300 260 L470 90 L620 230 L760 120 L930 260 L1080 70 L1240 220 L1440 140 L1440 500 L0 500Z" fill="url(#g2)" opacity=".9" />
-          <path d="M470 90 L430 128 L455 122 L478 140 L500 118 L520 128Z M1080 70 L1040 110 L1066 104 L1086 120 L1108 100 L1126 108Z" fill="#fff" opacity=".9" />
-          <path d="M0 420 L220 300 L380 380 L560 260 L760 380 L960 290 L1180 390 L1440 300 L1440 500 L0 500Z" fill="url(#g1)" />
-        </svg>
-        <div className="relative mx-auto max-w-6xl px-4 pb-40 pt-16 sm:px-6 sm:pt-24">
-          <p className="animate-rise text-sm font-semibold uppercase tracking-widest text-glacier-300">{t('home.kicker')}</p>
-          <h1 className="mt-3 max-w-3xl animate-rise font-display text-4xl font-extrabold leading-tight sm:text-6xl">{t('home.title')}</h1>
-          <p className="mt-5 max-w-2xl animate-rise text-lg text-graphite-300">{t('home.subtitle')}</p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/planner" className="rounded-xl bg-glacier-400 px-5 py-3 font-semibold text-forest-950 hover:bg-glacier-300">{t('home.ctaPlan')}</Link>
-            <Link href="/simulator" className="rounded-xl bg-white/10 px-5 py-3 font-semibold text-white ring-1 ring-white/20 hover:bg-white/15">{t('home.ctaSim')}</Link>
-            <a href="tel:112" className="rounded-xl bg-red-600 px-5 py-3 font-semibold text-white hover:bg-red-500">📞 112</a>
+      {/* Hero: заголовок + живой профиль высот */}
+      <section className="mx-auto max-w-6xl px-4 pt-10 sm:px-6 sm:pt-16">
+        <div className="grid items-end gap-8 lg:grid-cols-[1.4fr_1fr]">
+          <h1 className="animate-rise font-display text-[2.1rem] font-bold leading-[1.08] tracking-tight sm:text-5xl lg:text-[3.4rem]">
+            {t('home.title')}
+          </h1>
+          <div className="animate-rise [animation-delay:120ms]">
+            <p className="max-w-[46ch] text-[17px] leading-relaxed text-graphite-300">{t('home.subtitle')}</p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Link href="/planner" className="inline-flex min-h-[46px] items-center gap-2 rounded-lg bg-glacier-400 px-5 font-semibold text-forest-950 hover:bg-glacier-300">
+                <Icon name="compass" size={18} /> {t('home.ctaPlan')}
+              </Link>
+              <Link href="/simulator" className="inline-flex min-h-[46px] items-center gap-2 rounded-lg border border-white/15 px-5 font-semibold hover:border-glacier-400/60">
+                <Icon name="cube" size={18} /> {t('home.ctaSim')}
+              </Link>
+            </div>
           </div>
         </div>
+        <div className="mt-10 sm:mt-14">
+          <ElevationProfile />
+        </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {FEATURES.map((f) => (
-            <Link key={f.href} href={f.href} className="group rounded-2xl border border-white/10 bg-graphite-900/70 p-5 transition hover:-translate-y-0.5 hover:border-glacier-400/50">
-              <div className="text-3xl">{f.icon}</div>
-              <h3 className="mt-3 font-display text-lg font-bold group-hover:text-glacier-300">{f.title[lang]}</h3>
-              <p className="mt-1 text-sm text-graphite-300">{f.text[lang]}</p>
-            </Link>
+      {/* Последовательность подготовки — здесь нумерация отражает реальный порядок действий */}
+      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
+        <h2 className="max-w-[24ch] font-display text-2xl font-bold leading-tight sm:text-3xl">
+          {{ ru: 'Четыре шага перед выходом в горы', kk: 'Тауға шығар алдындағы төрт қадам', en: 'Four steps before you head out' }[lang]}
+        </h2>
+        <ol className="mt-10 grid gap-px overflow-hidden rounded-panel border border-white/[0.08] bg-white/[0.08] sm:grid-cols-2 lg:grid-cols-4">
+          {STEPS.map((s, i) => (
+            <li key={s.href} className="bg-forest-950">
+              <Link href={s.href} className="group flex h-full flex-col p-6 transition-colors hover:bg-forest-900">
+                <div className="flex items-center justify-between">
+                  <span className="font-display text-3xl font-bold text-glacier-400/80">{i + 1}</span>
+                  <Icon name={s.icon} size={22} className={s.href === '/sos' ? 'text-signal' : 'text-graphite-300 group-hover:text-glacier-300'} />
+                </div>
+                <h3 className="mt-6 text-lg font-semibold leading-snug">{s.title[lang]}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-graphite-300">{s.text[lang]}</p>
+              </Link>
+            </li>
           ))}
-        </div>
+        </ol>
       </section>
 
-      <section className="mx-auto grid max-w-6xl gap-6 px-4 pb-16 sm:px-6 lg:grid-cols-2">
-        <div className="rounded-2xl border border-white/10 bg-forest-900/60 p-6">
-          <h2 className="font-display text-xl font-bold">{t('home.why')}</h2>
-          <p className="mt-3 text-sm leading-relaxed text-graphite-300">{t('home.whyText')}</p>
+      {/* Тренировка и помощник — асимметричная пара */}
+      <section className="mx-auto grid max-w-6xl gap-4 px-4 sm:px-6 lg:grid-cols-[1.5fr_1fr]">
+        <Link href="/simulator" className="group relative overflow-hidden rounded-panel border border-white/[0.08] bg-forest-800 p-7 sm:p-9">
+          <svg className="absolute -right-10 bottom-0 h-56 w-[28rem] text-forest-600" viewBox="0 0 400 200" aria-hidden>
+            <path d="M0 200 90 90l40 50 70-110 60 80 40-40 100 130Z" fill="currentColor" />
+            <path d="M200 30l-18 28 18-8 16 10Z" fill="#f3f6f5" />
+            <circle cx="132" cy="146" r="7" fill="#3dd6c3" />
+            <path d="M132 146c30-10 50-40 70-70" stroke="#3dd6c3" strokeWidth="2" strokeDasharray="4 6" fill="none" />
+          </svg>
+          <div className="relative max-w-[34ch]">
+            <h2 className="font-display text-2xl font-bold leading-tight">{{ ru: 'Отработайте решения до того, как они понадобятся', kk: 'Шешімдерді қажет болмай тұрып жаттықтырыңыз', en: 'Practise decisions before you need them' }[lang]}</h2>
+            <p className="mt-3 text-graphite-300">{{ ru: 'Гроза на гребне, темнота, травма друга — 3D-симулятор с разбором ошибок.', kk: 'Жотадағы найзағай, қараңғылық, достың жарақаты — қателерді талдайтын 3D симулятор.', en: 'A storm on the ridge, nightfall, a friend’s injury — a 3D simulator that explains your mistakes.' }[lang]}</p>
+            <span className="mt-6 inline-flex items-center gap-2 font-semibold text-glacier-300 group-hover:text-glacier-200"><Icon name="cube" size={18} /> {t('sim.start')}</span>
+          </div>
+        </Link>
+        <Link href="/assistant" className="group flex flex-col justify-between rounded-panel border border-white/[0.08] p-7 hover:border-glacier-400/40">
+          <div>
+            <Icon name="chat" size={26} className="text-glacier-400" />
+            <h2 className="mt-5 font-display text-xl font-bold leading-tight">{t('ai.title')}</h2>
+            <p className="mt-2 text-sm leading-relaxed text-graphite-300">{{ ru: 'Спросите на казахском, русском или английском. Помощник опирается на рекомендации спасателей и предупреждает о своих ограничениях.', kk: 'Қазақша, орысша немесе ағылшынша сұраңыз. Көмекші құтқарушылардың ұсыныстарына сүйенеді және өз шектеулерін ескертеді.', en: 'Ask in Kazakh, Russian or English. The assistant relies on rescuers’ guidance and is upfront about its limits.' }[lang]}</p>
+          </div>
+          <span className="mt-6 text-sm font-semibold text-glacier-300">{t('ai.send')}</span>
+        </Link>
+      </section>
+
+      {/* Контекст и экстренный блок */}
+      <section className="mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 sm:py-24 lg:grid-cols-[1.3fr_1fr]">
+        <div>
+          <h2 className="font-display text-2xl font-bold">{t('home.why')}</h2>
+          <p className="mt-4 max-w-[62ch] text-[17px] leading-relaxed text-graphite-300">{t('home.whyText')}</p>
         </div>
-        <div className="rounded-2xl border border-red-500/30 bg-red-500/10 p-6">
-          <h2 className="font-display text-xl font-bold">SOS</h2>
-          <p className="mt-3 text-sm leading-relaxed text-red-100">{t('sos.notSent')}</p>
-          <div className="mt-4 flex gap-3">
-            <Link href="/sos" className="rounded-xl bg-red-600 px-4 py-2 text-sm font-semibold hover:bg-red-500">{t('nav.sos')}</Link>
-            <Link href="/offline" className="rounded-xl bg-white/10 px-4 py-2 text-sm font-semibold ring-1 ring-white/20">{t('nav.offline')}</Link>
+        <div className="rounded-panel border border-signal/40 bg-signal/[0.07] p-6">
+          <div className="flex items-start gap-4">
+            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-signal text-white"><Icon name="phone" /></span>
+            <div>
+              <p className="font-display text-3xl font-bold">112</p>
+              <p className="mt-2 text-sm leading-relaxed text-red-100/90">{t('sos.notSent')}</p>
+            </div>
+          </div>
+          <div className="mt-5 flex flex-wrap gap-2">
+            <a href="tel:112" className="inline-flex min-h-[42px] items-center rounded-lg bg-signal px-4 text-sm font-bold text-white">{t('sos.call')}</a>
+            <Link href="/sos" className="inline-flex min-h-[42px] items-center rounded-lg border border-white/15 px-4 text-sm font-semibold">{t('sos.locate')}</Link>
+            <Link href="/offline" className="inline-flex min-h-[42px] items-center rounded-lg border border-white/15 px-4 text-sm font-semibold">{t('nav.offline')}</Link>
           </div>
         </div>
       </section>

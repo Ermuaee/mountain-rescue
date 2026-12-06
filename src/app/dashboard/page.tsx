@@ -27,7 +27,7 @@ export default function Dashboard() {
   useEffect(() => { if (profile) { load(); setName(profile.display_name); setExp(profile.experience); setFit(profile.fitness); } }, [profile, load]);
 
   if (loadingProfile) return <Page title={t('dash.title')}><p>{t('common.loading')}</p></Page>;
-  if (!profile) return <Page title={t('dash.title')}><Card><p className="mb-3">{t('common.loginRequired')}</p><Link href="/auth" className="rounded-xl bg-glacier-400 px-4 py-2 font-semibold text-forest-950">{t('nav.login')}</Link></Card></Page>;
+  if (!profile) return <Page title={t('dash.title')}><Card><p className="mb-3">{t('common.loginRequired')}</p><Link href="/auth" className="rounded-lg bg-glacier-400 px-4 py-2 font-semibold text-forest-950">{t('nav.login')}</Link></Card></Page>;
 
   const lvl = levelFor(profile.points);
   const best = sims.reduce((m, s) => Math.max(m, s.score / s.max_score), 0);
@@ -66,7 +66,7 @@ export default function Dashboard() {
         <h2 className="mb-3 font-display font-bold">{t('dash.achievements')}</h2>
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
           {Object.entries(ACHIEVEMENTS).map(([code, a]) => (
-            <div key={code} className={`rounded-xl p-3 ring-1 ${ach.includes(code) ? 'bg-glacier-400/10 ring-glacier-400/40' : 'bg-white/5 opacity-40 ring-white/10'}`}>
+            <div key={code} className={`rounded-lg p-3 ring-1 ${ach.includes(code) ? 'bg-glacier-400/10 ring-glacier-400/40' : 'bg-white/5 opacity-40 ring-white/10'}`}>
               <div className="text-2xl">{a.icon}</div>
               <div className="text-sm font-semibold">{a.title[lang]}</div>
               <div className="text-xs text-graphite-300">{a.desc[lang]}</div>
@@ -81,7 +81,7 @@ export default function Dashboard() {
           {trips.length === 0 ? <p className="text-sm text-graphite-300">{t('dash.empty')} — <Link href="/planner" className="text-glacier-300">{t('nav.planner')}</Link></p> : (
             <ul className="space-y-2">
               {trips.map((tr) => (
-                <li key={tr.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-white/5 p-3 text-sm">
+                <li key={tr.id} className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-white/5 p-3 text-sm">
                   <div>
                     <div className="font-semibold">{rName(tr.route_slug)} {tr.is_demo && <span className="text-xs text-amber-300">· demo</span>}</div>
                     <div className="text-xs text-graphite-300">{tr.planned_date ?? new Date(tr.created_at).toLocaleDateString()} {tr.risk_level && <span style={{ color: LEVEL_COLORS[tr.risk_level as RiskLevel] }}>· {tr.risk_score}/100</span>}</div>
@@ -112,7 +112,7 @@ export default function Dashboard() {
           {certOk && <Button variant="ghost" onClick={() => window.print()}>{t('dash.print')}</Button>}
         </div>
         {certOk ? (
-          <div className="print-area mt-4 rounded-2xl border-4 border-double border-glacier-400 bg-white p-8 text-center text-forest-950">
+          <div className="print-area mt-4 rounded-panel border-4 border-double border-glacier-400 bg-white p-8 text-center text-forest-950">
             <p className="text-sm uppercase tracking-widest">Mountain Rescue AI</p>
             <p className="mt-2 font-display text-3xl font-extrabold">{t('dash.cert')}</p>
             <p className="mt-4 text-xl">{profile.display_name}</p>

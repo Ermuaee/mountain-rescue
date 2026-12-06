@@ -101,16 +101,16 @@ export default function SimulatorPage() {
 
   return (
     <Page title={t('sim.title')} subtitle={t('sim.controls')}>
-      <div className="relative h-[70vh] min-h-[420px] overflow-hidden rounded-2xl ring-1 ring-white/10">
+      <div className="relative h-[70vh] min-h-[420px] overflow-hidden rounded-panel ring-1 ring-white/10">
         <Simulator3D weather={weather} paused={phase !== 'walk'} target={phase === 'done' ? TOTAL : cp} onReach={onReach} />
 
         {/* HUD */}
         {phase !== 'intro' && (
           <div className="pointer-events-none absolute left-3 right-3 top-3 flex flex-wrap items-center gap-2 text-xs">
-            <span className="rounded-full bg-black/50 px-3 py-1">{t('sim.checkpoint')} {Math.min(cp + 1, TOTAL)}/{TOTAL}</span>
-            <span className="rounded-full bg-black/50 px-3 py-1">🌦 {WEATHER_NAME[weather][lang]}</span>
-            <span className="rounded-full bg-black/50 px-3 py-1">✓ {score}</span>
-            {scenario && phase === 'walk' && <span className="rounded-full bg-black/50 px-3 py-1">📚 {CATEGORY_LABEL[scenario.category][lang]}</span>}
+            <span className="rounded-full bg-forest-950/80 px-3 py-1 backdrop-blur">{t('sim.checkpoint')} {Math.min(cp + 1, TOTAL)}/{TOTAL}</span>
+            <span className="rounded-full bg-forest-950/80 px-3 py-1 backdrop-blur">{WEATHER_NAME[weather][lang]}</span>
+            <span className="rounded-full bg-forest-950/80 px-3 py-1 backdrop-blur">✓ {score}</span>
+            {scenario && phase === 'walk' && <span className="rounded-full bg-forest-950/80 px-3 py-1 backdrop-blur">{CATEGORY_LABEL[scenario.category][lang]}</span>}
           </div>
         )}
 
@@ -135,7 +135,7 @@ export default function SimulatorPage() {
                   const show = phase === 'feedback';
                   const cls = !show ? 'bg-white/5 hover:bg-white/10' : o.correct ? 'bg-glacier-400/20 ring-glacier-400' : i === chosen ? 'bg-red-500/20 ring-red-400' : 'bg-white/5 opacity-60';
                   return (
-                    <button key={i} disabled={show} onClick={() => answer(i)} className={`w-full rounded-xl px-4 py-3 text-left text-sm ring-1 ring-white/10 transition ${cls}`}>
+                    <button key={i} disabled={show} onClick={() => answer(i)} className={`w-full rounded-lg px-4 py-3 text-left text-sm ring-1 ring-white/10 transition ${cls}`}>
                       {o.text[lang]}
                       {show && (o.correct || i === chosen) && <span className="mt-1 block text-xs text-graphite-300">{o.explain[lang]}</span>}
                     </button>
@@ -153,8 +153,8 @@ export default function SimulatorPage() {
               <h2 className="font-display text-2xl font-bold">{t('sim.finish')}</h2>
               <p className="mt-2 text-4xl font-extrabold text-glacier-300">{score} / {TOTAL}</p>
               {!profile && <p className="mt-2 text-sm text-orange-300">{t('common.loginRequired')}</p>}
-              <div className="mt-4 rounded-xl bg-white/5 p-4 text-sm">
-                <p className="mb-2 font-semibold">🤖 {t('sim.aiReview')}</p>
+              <div className="mt-4 rounded-lg bg-white/5 p-4 text-sm">
+                <p className="mb-2 font-semibold">{t('sim.aiReview')}</p>
                 {reviewBusy && <p className="text-graphite-300">{t('common.loading')}</p>}
                 {review?.kind === 'ai' && <p className="whitespace-pre-wrap leading-relaxed">{review.text}</p>}
                 {review?.kind === 'fallback' && (

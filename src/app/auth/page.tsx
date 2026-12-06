@@ -52,7 +52,7 @@ export default function AuthPage() {
               <Field label={t('auth.email')}><input className={inputCls} type="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} /></Field>
               <Field label={t('auth.password')}><input className={inputCls} type="password" required minLength={8} autoComplete={mode === 'up' ? 'new-password' : 'current-password'} value={password} onChange={(e) => setPassword(e.target.value)} /></Field>
               {err && <ErrorBox>{err}</ErrorBox>}
-              {info && <p className="rounded-xl bg-glacier-400/10 p-3 text-sm text-glacier-300">{info}</p>}
+              {info && <p className="rounded-lg bg-glacier-400/10 p-3 text-sm text-glacier-300">{info}</p>}
               <Button type="submit" disabled={busy} className="w-full">{busy ? t('common.loading') : mode === 'in' ? t('auth.signin') : t('auth.signup')}</Button>
               <button type="button" className="w-full text-sm text-glacier-300 hover:underline" onClick={() => setMode(mode === 'in' ? 'up' : 'in')}>
                 {mode === 'in' ? t('auth.switchToSignup') : t('auth.switchToSignin')}

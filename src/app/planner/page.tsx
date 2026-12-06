@@ -87,7 +87,7 @@ export default function PlannerPage() {
         <div className="space-y-3">
           {list && (
             <Card>
-              <Button variant="ghost" onClick={explain} disabled={aiBusy}>🤖 {aiBusy ? t('common.loading') : t('plan.explain')}</Button>
+              <Button variant="ghost" onClick={explain} disabled={aiBusy}>{aiBusy ? t('common.loading') : t('plan.explain')}</Button>
               {ai?.kind === 'ai' && <p className="mt-3 whitespace-pre-wrap text-sm leading-relaxed">{ai.text}</p>}
               {ai?.kind === 'fallback' && <p className="mt-3 text-sm text-orange-300">{t('ai.fallback')} ({ai.reason})</p>}
               <p className="mt-2 text-xs text-graphite-500">{t('ai.limits')}</p>
@@ -108,7 +108,7 @@ export default function PlannerPage() {
               <div className="mt-3"><RouteFacts r={c.route} /></div>
               <div className="mt-2">{c.cached === null ? <span className="text-xs text-orange-300">⚠ no weather</span> : <DataBadge kind={c.cached ? 'cached' : 'real'} />}</div>
               <div className="mt-3 flex flex-wrap gap-2">
-                <Link href={`/risk?route=${c.route.slug}`} className="rounded-xl bg-white/10 px-4 py-2 text-sm ring-1 ring-white/15">{t('nav.risk')} →</Link>
+                <Link href={`/risk?route=${c.route.slug}`} className="rounded-lg bg-white/10 px-4 py-2 text-sm ring-1 ring-white/15">{t('nav.risk')} →</Link>
                 <Button variant="ghost" onClick={() => add(c)}>{t('plan.add')}</Button>
               </div>
             </Card>

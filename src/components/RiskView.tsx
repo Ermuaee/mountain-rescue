@@ -30,7 +30,7 @@ export function RiskView({ result }: { result: RiskResult }) {
       </div>
       <ul className="space-y-2">
         {result.factors.map((f) => (
-          <li key={f.id} className="rounded-xl bg-white/5 p-3">
+          <li key={f.id} className="rounded-lg bg-white/5 p-3">
             <div className="flex items-center justify-between gap-2 text-sm font-semibold">
               <span>{f.label[lang]}</span>
               <span className="tabular-nums text-graphite-300">{Math.round(f.points * 10) / 10} / {f.max}</span>

@@ -1,81 +1,147 @@
 'use client';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { LANGS, type DictKey } from '@/lib/i18n';
 import { useApp } from './AppProvider';
+import { Icon, Logo, type IconName } from './Icon';
 
-const LINKS: { href: string; key: DictKey }[] = [
-  { href: '/planner', key: 'nav.planner' },
-  { href: '/map', key: 'nav.map' },
-  { href: '/risk', key: 'nav.risk' },
-  { href: '/weather', key: 'nav.weather' },
-  { href: '/assistant', key: 'nav.assistant' },
-  { href: '/simulator', key: 'nav.simulator' },
+const LINKS: { href: string; key: DictKey; icon: IconName }[] = [
+  { href: '/planner', key: 'nav.planner', icon: 'compass' },
+  { href: '/map', key: 'nav.map', icon: 'map' },
+  { href: '/weather', key: 'nav.weather', icon: 'cloud' },
+  { href: '/risk', key: 'nav.risk', icon: 'gauge' },
+  { href: '/assistant', key: 'nav.assistant', icon: 'chat' },
+  { href: '/simulator', key: 'nav.simulator', icon: 'cube' },
+];
+
+/** На телефоне — нижняя панель с самым нужным в пути. */
+const MOBILE_TABS: { href: string; key: DictKey; icon: IconName }[] = [
+  { href: '/map', key: 'nav.map', icon: 'map' },
+  { href: '/weather', key: 'nav.weather', icon: 'cloud' },
+  { href: '/risk', key: 'nav.risk', icon: 'gauge' },
+  { href: '/assistant', key: 'nav.assistant', icon: 'chat' },
 ];
 
 export function Nav() {
   const { t, lang, setLang, profile, signOut, online } = useApp();
   const path = usePathname();
   const [open, setOpen] = useState(false);
-
-  const link = (href: string, key: DictKey) => (
-    <Link key={href} href={href} onClick={() => setOpen(false)}
-      className={`rounded-lg px-3 py-2 text-sm transition hover:bg-white/10 ${path === href ? 'bg-white/10 text-glacier-300' : 'text-graphite-300'}`}>
-      {t(key)}
-    </Link>
-  );
+  useEffect(() => setOpen(false), [path]);
 
   return (
-    <header className="sticky top-0 z-[900] border-b border-white/10 bg-forest-950/85 backdrop-blur">
-      {!online && <div className="bg-orange-500/90 px-4 py-1.5 text-center text-xs font-medium text-black">{t('common.offline')} <Link href="/offline" className="underline">{t('nav.offline')}</Link></div>}
-      <nav className="mx-auto flex max-w-6xl items-center gap-2 px-4 py-3 sm:px-6">
-        <Link href="/" className="mr-2 flex items-center gap-2 font-display font-bold text-white">
-          <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden><path d="M2 26 12 9l5 8 4-6 9 15Z" fill="#2dd4bf" /><path d="M10.5 11.5 12 9l1.6 2.6Z" fill="#fff" /></svg>
-          <span className="hidden sm:inline">Mountain Rescue AI</span>
-        </Link>
-        <div className="hidden flex-1 items-center gap-1 lg:flex">{LINKS.map((l) => link(l.href, l.key))}</div>
-        <div className="ml-auto flex items-center gap-2">
-          <select aria-label="Language" value={lang} onChange={(e) => setLang(e.target.value as typeof lang)} className="rounded-lg bg-white/5 px-2 py-1.5 text-xs text-white ring-1 ring-white/15">
-            {LANGS.map((l) => <option key={l.code} value={l.code} className="bg-graphite-900">{l.label}</option>)}
-          </select>
-          <Link href="/sos" className="rounded-lg bg-red-600 px-3 py-1.5 text-sm font-bold text-white hover:bg-red-500">SOS</Link>
-          {profile ? (
-            <>
-              <Link href="/dashboard" className="hidden rounded-lg px-3 py-1.5 text-sm text-white ring-1 ring-white/15 hover:bg-white/10 sm:inline">{profile.display_name} · {profile.points}⭐</Link>
-              <button onClick={signOut} className="hidden text-xs text-graphite-300 hover:text-white sm:inline">{t('nav.logout')}</button>
-            </>
-          ) : (
-            <Link href="/auth" className="rounded-lg px-3 py-1.5 text-sm text-white ring-1 ring-white/15 hover:bg-white/10">{t('nav.login')}</Link>
-          )}
-          <button className="rounded-lg p-2 text-white ring-1 ring-white/15 lg:hidden" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}>☰</button>
+    <>
+      <header className="sticky top-0 z-[1100] border-b border-white/[0.07] bg-forest-950/90 backdrop-blur-md">
+        {!online && (
+          <div className="bg-amber-300 px-4 py-1.5 text-center text-xs font-medium text-forest-950">
+            {t('common.offline')} <Link href="/offline" className="underline">{t('nav.offline')}</Link>
+          </div>
+        )}
+        <nav className="mx-auto flex h-16 max-w-6xl items-center gap-2 px-4 sm:px-6" aria-label="Main">
+          <Link href="/" className="mr-3 flex items-center gap-2.5">
+            <Logo />
+            <span className="hidden font-display text-[15px] font-bold leading-none tracking-tight sm:block">
+              Mountain Rescue <span className="text-glacier-400">AI</span>
+            </span>
+          </Link>
+          <div className="hidden flex-1 items-center gap-0.5 lg:flex">
+            {LINKS.map((l) => {
+              const active = path === l.href;
+              return (
+                <Link key={l.href} href={l.href} aria-current={active ? 'page' : undefined}
+                  className={`relative px-3 py-2 text-sm transition-colors ${active ? 'text-snow' : 'text-graphite-300 hover:text-snow'}`}>
+                  {t(l.key)}
+                  {active && <span className="absolute inset-x-3 -bottom-[13px] h-0.5 rounded-full bg-glacier-400" />}
+                </Link>
+              );
+            })}
+          </div>
+          <div className="ml-auto flex items-center gap-2">
+            <div className="hidden rounded-lg border border-white/10 p-0.5 sm:flex" role="group" aria-label="Language">
+              {LANGS.map((l) => (
+                <button key={l.code} onClick={() => setLang(l.code)} aria-pressed={lang === l.code}
+                  className={`rounded-md px-2 py-1 text-xs font-semibold transition-colors ${lang === l.code ? 'bg-glacier-400 text-forest-950' : 'text-graphite-300 hover:text-snow'}`}>
+                  {l.label}
+                </button>
+              ))}
+            </div>
+            <Link href="/sos" className="inline-flex items-center gap-1.5 rounded-lg bg-signal px-3 py-2 text-sm font-bold text-white hover:brightness-110">
+              <Icon name="phone" size={16} /> SOS
+            </Link>
+            {profile ? (
+              <Link href="/dashboard" className="hidden items-center gap-2 rounded-lg border border-white/10 px-3 py-2 text-sm hover:border-glacier-400/60 sm:inline-flex">
+                <Icon name="user" size={16} /> <span className="max-w-[9rem] truncate">{profile.display_name}</span>
+                <span className="tabular text-glacier-300">{profile.points}</span>
+              </Link>
+            ) : (
+              <Link href="/auth" className="hidden rounded-lg border border-white/10 px-3 py-2 text-sm hover:border-glacier-400/60 sm:inline-flex">{t('nav.login')}</Link>
+            )}
+            <button className="rounded-lg border border-white/10 p-2 lg:hidden" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}>
+              <Icon name={open ? 'close' : 'menu'} />
+            </button>
+          </div>
+        </nav>
+        {open && (
+          <div className="border-t border-white/[0.07] bg-forest-950 px-4 pb-5 pt-3 lg:hidden">
+            <div className="mb-4 flex gap-1">
+              {LANGS.map((l) => (
+                <button key={l.code} onClick={() => setLang(l.code)} className={`flex-1 rounded-md py-2 text-xs font-semibold ${lang === l.code ? 'bg-glacier-400 text-forest-950' : 'border border-white/10 text-graphite-300'}`}>{l.label}</button>
+              ))}
+            </div>
+            <div className="grid grid-cols-2 gap-1">
+              {[...LINKS, { href: '/dashboard', key: 'nav.dashboard' as DictKey, icon: 'user' as IconName }, { href: '/offline', key: 'nav.offline' as DictKey, icon: 'book' as IconName }]
+                .concat(profile?.role === 'admin' ? [{ href: '/admin', key: 'nav.admin' as DictKey, icon: 'gauge' as IconName }] : [])
+                .map((l) => (
+                  <Link key={l.href} href={l.href} className={`flex items-center gap-2 rounded-lg px-3 py-3 text-sm ${path === l.href ? 'bg-white/[0.06] text-glacier-300' : 'text-graphite-300'}`}>
+                    <Icon name={l.icon} size={18} /> {t(l.key)}
+                  </Link>
+                ))}
+            </div>
+            <div className="mt-3 border-t border-white/[0.07] pt-3 text-sm">
+              {profile ? <button onClick={signOut} className="px-3 py-2 text-graphite-300">{t('nav.logout')}</button> : <Link href="/auth" className="px-3 py-2 text-glacier-300">{t('nav.login')}</Link>}
+            </div>
+          </div>
+        )}
+      </header>
+
+      <nav className="fixed inset-x-0 bottom-0 z-[1100] border-t border-white/[0.08] bg-forest-950/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md lg:hidden" aria-label="Quick">
+        <div className="grid grid-cols-5">
+          {MOBILE_TABS.slice(0, 2).map((l) => <Tab key={l.href} {...l} active={path === l.href} label={t(l.key)} />)}
+          <Link href="/sos" className="flex flex-col items-center justify-center gap-0.5 py-2 text-[11px] font-bold text-signal">
+            <span className="grid h-9 w-9 place-items-center rounded-full bg-signal text-white"><Icon name="phone" size={18} /></span>
+            SOS
+          </Link>
+          {MOBILE_TABS.slice(2).map((l) => <Tab key={l.href} {...l} active={path === l.href} label={t(l.key)} />)}
         </div>
       </nav>
-      {open && (
-        <div className="flex flex-col gap-1 border-t border-white/10 px-4 pb-4 pt-2 lg:hidden">
-          {LINKS.map((l) => link(l.href, l.key))}
-          {link('/dashboard', 'nav.dashboard')}
-          {profile?.role === 'admin' && link('/admin', 'nav.admin')}
-          {link('/offline', 'nav.offline')}
-          {profile && <button onClick={() => { signOut(); setOpen(false); }} className="rounded-lg px-3 py-2 text-left text-sm text-graphite-300">{t('nav.logout')}</button>}
-        </div>
-      )}
-    </header>
+    </>
+  );
+}
+
+function Tab({ href, icon, label, active }: { href: string; icon: IconName; label: string; active: boolean }) {
+  return (
+    <Link href={href} aria-current={active ? 'page' : undefined} className={`flex flex-col items-center justify-center gap-1 py-2.5 text-[11px] ${active ? 'text-glacier-300' : 'text-graphite-300'}`}>
+      <Icon name={icon} size={20} />
+      <span className="max-w-full truncate px-1">{label}</span>
+    </Link>
   );
 }
 
 export function Footer() {
   const { t, profile } = useApp();
   return (
-    <footer className="border-t border-white/10 bg-forest-950 px-4 py-8 text-xs text-graphite-300 sm:px-6">
-      <div className="mx-auto flex max-w-6xl flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-        <p className="max-w-2xl">{t('common.disclaimer')}</p>
-        <div className="flex flex-wrap gap-3">
-          <Link href="/offline" className="hover:text-white">{t('nav.offline')}</Link>
-          <Link href="/dashboard" className="hover:text-white">{t('nav.dashboard')}</Link>
-          {profile?.role === 'admin' && <Link href="/admin" className="hover:text-white">{t('nav.admin')}</Link>}
-          <a href="https://open-meteo.com/" target="_blank" rel="noreferrer" className="hover:text-white">Weather: Open-Meteo</a>
-          <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer" className="hover:text-white">© OpenStreetMap</a>
+    <footer className="border-t border-white/[0.07] px-4 pb-24 pt-10 text-sm text-graphite-300 sm:px-6 lg:pb-10">
+      <div className="mx-auto grid max-w-6xl gap-8 md:grid-cols-[1fr_auto]">
+        <div className="max-w-[62ch]">
+          <div className="mb-3 flex items-center gap-2.5 text-snow"><Logo size={24} /><span className="font-display text-sm font-bold">Mountain Rescue AI</span></div>
+          <p className="leading-relaxed">{t('common.disclaimer')}</p>
+        </div>
+        <div className="flex flex-col gap-2">
+          <Link href="/offline" className="hover:text-snow">{t('nav.offline')}</Link>
+          <Link href="/dashboard" className="hover:text-snow">{t('nav.dashboard')}</Link>
+          {profile?.role === 'admin' && <Link href="/admin" className="hover:text-snow">{t('nav.admin')}</Link>}
+          <a href="https://open-meteo.com/" target="_blank" rel="noreferrer" className="hover:text-snow">Open-Meteo</a>
+          <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer" className="hover:text-snow">© OpenStreetMap</a>
         </div>
       </div>
     </footer>

@@ -5,15 +5,27 @@
 :root { color-scheme: dark; }
 
 body {
-  @apply bg-forest-950 text-white antialiased;
+  @apply bg-forest-950 text-snow antialiased;
+  /* Фирменный мотив — горизонтали топографической карты */
   background-image:
-    radial-gradient(1200px 600px at 80% -10%, rgba(45, 212, 191, 0.12), transparent 60%),
-    radial-gradient(900px 500px at -10% 10%, rgba(26, 74, 60, 0.6), transparent 60%);
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600' fill='none' stroke='%233dd6c3' stroke-opacity='.05' stroke-width='1'%3E%3Cpath d='M-20 120c80-40 140 30 220 0s130-70 210-30 130 40 210 10'/%3E%3Cpath d='M-20 160c80-40 150 40 230 5s130-60 200-25 140 45 210 15'/%3E%3Cpath d='M-20 200c90-35 150 45 240 10s120-50 190-20 150 50 210 20'/%3E%3Cpath d='M-20 330c60 30 140-40 210-10s150 60 230 20 110-40 200-10'/%3E%3Cpath d='M-20 370c70 30 140-30 220 0s140 50 220 15 120-30 200-5'/%3E%3Cpath d='M-20 410c80 25 150-25 230 5s130 40 210 10 120-20 200 0'/%3E%3Cpath d='M-20 520c100-20 160 30 250 10s150-40 220-15 100 25 170 10'/%3E%3C/svg%3E"),
+    linear-gradient(180deg, #0b1f18 0%, #06140f 520px);
   background-attachment: fixed;
 }
 
-.leaflet-container { background: #0c261f; border-radius: 1rem; font-family: inherit; }
-.leaflet-popup-content-wrapper, .leaflet-popup-tip { background: #1b1f22; color: #fff; }
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+
+:focus-visible { outline: 2px solid #3dd6c3; outline-offset: 2px; border-radius: 6px; }
+
+.tabular { font-variant-numeric: tabular-nums; }
+
+.leaflet-container { background: #0b1f18; font-family: inherit; }
+.leaflet-popup-content-wrapper, .leaflet-popup-tip { background: #1b2024; color: #f3f6f5; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
+}
 
 @media print {
   body { background: #fff !important; }

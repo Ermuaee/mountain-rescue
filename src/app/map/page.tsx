@@ -10,7 +10,7 @@ import { routeDesc, routeName } from '@/lib/routes';
 import { fetchWeather, weatherLabel, type WeatherData } from '@/lib/weather';
 import { saveTrip } from '@/lib/store';
 
-const MapView = dynamic(() => import('@/components/MapView'), { ssr: false, loading: () => <div className="h-[60vh] animate-pulse rounded-2xl bg-white/5" /> });
+const MapView = dynamic(() => import('@/components/MapView'), { ssr: false, loading: () => <div className="h-[60vh] animate-pulse rounded-panel bg-white/5" /> });
 
 export default function MapPage() {
   const { t, lang, profile, toast } = useApp();
@@ -37,7 +37,7 @@ export default function MapPage() {
     <Page title={t('nav.map')} badge={<DataBadge kind="demo" />}
       subtitle={{ ru: 'Маркеры и пунктирные линии — схематичные демо-данные с примерными координатами, а не официальные GPS-треки. Подложка — OpenStreetMap.', kk: 'Белгілер мен үзік сызықтар — шамамен алынған координаталары бар сызбалық демо деректер, ресми GPS-тректер емес. Негіз — OpenStreetMap.', en: 'Markers and dashed lines are schematic demo data with approximate coordinates, not official GPS tracks. Base map: OpenStreetMap.' }[lang]}>
       <div className="grid gap-4 lg:grid-cols-[1fr_360px]">
-        <div className="overflow-hidden rounded-2xl ring-1 ring-white/10">
+        <div className="overflow-hidden rounded-panel ring-1 ring-white/10">
           <MapView routes={routes} selected={selected} onSelect={setSelected} names={(x) => routeName(x, lang)} />
         </div>
         <div className="space-y-3">
@@ -61,7 +61,7 @@ export default function MapPage() {
               <h2 className="font-display text-xl font-bold">{routeName(r, lang)}</h2>
               <p className="mb-3 mt-1 text-sm text-graphite-300">{routeDesc(r, lang)}</p>
               <RouteFacts r={r} />
-              <div className="mt-4 rounded-xl bg-white/5 p-3 text-sm">
+              <div className="mt-4 rounded-lg bg-white/5 p-3 text-sm">
                 {wErr && <p className="text-red-300">{t('common.error')}: {wErr}</p>}
                 {!w && !wErr && <p className="text-graphite-300">{t('common.loading')}</p>}
                 {w && (
@@ -73,8 +73,8 @@ export default function MapPage() {
                 )}
               </div>
               <div className="mt-4 flex flex-wrap gap-2">
-                <Link href={`/risk?route=${r.slug}`} className="rounded-xl bg-glacier-400 px-4 py-2.5 text-sm font-semibold text-forest-950">{t('risk.calc')}</Link>
-                <Link href={`/weather?route=${r.slug}`} className="rounded-xl bg-white/10 px-4 py-2.5 text-sm font-semibold ring-1 ring-white/15">{t('nav.weather')}</Link>
+                <Link href={`/risk?route=${r.slug}`} className="rounded-lg bg-glacier-400 px-4 py-2.5 text-sm font-semibold text-forest-950">{t('risk.calc')}</Link>
+                <Link href={`/weather?route=${r.slug}`} className="rounded-lg bg-white/10 px-4 py-2.5 text-sm font-semibold ring-1 ring-white/15">{t('nav.weather')}</Link>
                 <Button variant="ghost" onClick={add}>{t('plan.add')}</Button>
               </div>
             </Card>

@@ -1,13 +1,14 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter, Montserrat } from 'next/font/google';
+import { Golos_Text, Unbounded } from 'next/font/google';
 import 'leaflet/dist/leaflet.css';
 import './globals.css';
 import { AppProvider } from '@/components/AppProvider';
 import { Footer, Nav } from '@/components/Nav';
 import { PWARegister } from '@/components/PWARegister';
 
-const inter = Inter({ subsets: ['latin', 'cyrillic', 'cyrillic-ext'], variable: '--font-inter', display: 'swap' });
-const display = Montserrat({ subsets: ['latin', 'cyrillic', 'cyrillic-ext'], variable: '--font-display', weight: ['600', '700', '800'], display: 'swap' });
+// Golos Text — гротеск, спроектированный для кириллицы (включая казахские буквы); Unbounded — широкий геометричный для заголовков
+const body = Golos_Text({ subsets: ['latin', 'cyrillic', 'cyrillic-ext'], variable: '--font-body', display: 'swap' });
+const display = Unbounded({ subsets: ['latin', 'cyrillic', 'cyrillic-ext'], variable: '--font-display', weight: ['500', '700'], display: 'swap' });
 
 export const metadata: Metadata = {
   title: 'Mountain Rescue AI — безопасность в горах Алматы',
@@ -17,15 +18,15 @@ export const metadata: Metadata = {
   appleWebApp: { capable: true, title: 'Rescue AI', statusBarStyle: 'black-translucent' },
 };
 
-export const viewport: Viewport = { themeColor: '#0c261f', width: 'device-width', initialScale: 1 };
+export const viewport: Viewport = { themeColor: '#06140f', width: 'device-width', initialScale: 1 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ru" className={`${inter.variable} ${display.variable}`}>
+    <html lang="ru" className={`${body.variable} ${display.variable}`}>
       <body className="flex min-h-screen flex-col font-sans">
         <AppProvider>
           <Nav />
-          <div className="flex-1">{children}</div>
+          <div className="flex-1 pb-20 lg:pb-0">{children}</div>
           <Footer />
           <PWARegister />
         </AppProvider>

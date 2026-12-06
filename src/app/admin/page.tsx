@@ -43,7 +43,7 @@ export default function AdminPage() {
 
   const s = stats?.stats;
   const num = (label: string, v: number | null | undefined, demo?: number) => (
-    <div className="rounded-xl bg-white/5 p-4"><div className="text-xs text-graphite-300">{label}</div><div className="text-2xl font-bold">{v ?? '—'}</div>{demo != null && <div className="text-xs text-amber-300">demo: {demo}</div>}</div>
+    <div className="rounded-lg bg-white/5 p-4"><div className="text-xs text-graphite-300">{label}</div><div className="text-2xl font-bold">{v ?? '—'}</div>{demo != null && <div className="text-xs text-amber-300">demo: {demo}</div>}</div>
   );
 
   return (
@@ -101,7 +101,7 @@ export default function AdminPage() {
       </Card>
 
       {edit && (
-        <div className="fixed inset-0 z-[1100] grid place-items-center overflow-y-auto bg-black/70 p-4">
+        <div className="fixed inset-0 z-[1300] grid place-items-center overflow-y-auto bg-black/70 p-4">
           <Card className="w-full max-w-2xl">
             <div className="grid gap-3 sm:grid-cols-2">
               <Field label="slug"><input className={inputCls} value={edit.slug} onChange={(e) => setEdit({ ...edit, slug: e.target.value.toLowerCase() })} /></Field>

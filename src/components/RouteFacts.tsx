@@ -5,7 +5,7 @@ import { useApp } from './AppProvider';
 export function RouteFacts({ r }: { r: Route }) {
   const { t, lang } = useApp();
   const item = (label: string, v: string | number | null, unit: string) => (
-    <div className="rounded-xl bg-white/5 p-3">
+    <div className="rounded-lg bg-white/5 p-3">
       <div className="text-xs text-graphite-300">{label}</div>
       <div className="font-semibold">{v ?? '—'} {v != null ? unit : ''}</div>
     </div>

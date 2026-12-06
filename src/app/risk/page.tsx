@@ -4,6 +4,8 @@ import { useSearchParams } from 'next/navigation';
 import { useApp } from '@/components/AppProvider';
 import { RiskView } from '@/components/RiskView';
 import { RouteFacts } from '@/components/RouteFacts';
+import { PhotoFigure } from '@/components/PhotoFigure';
+import { ROUTE_PHOTO } from '@/lib/photos';
 import { Button, Card, DataBadge, Field, Page, inputCls } from '@/components/ui';
 import { useRoutes } from '@/components/useRoutes';
 import { assessRisk, EQUIPMENT, type Equipment, type RiskResult } from '@/lib/risk';
@@ -75,6 +77,7 @@ function RiskInner() {
                 {routes.map((r) => <option key={r.slug} value={r.slug}>{routeName(r, lang)}</option>)}
               </select>
             </Field>
+            {ROUTE_PHOTO[route.slug] && <PhotoFigure key={route.slug} photo={ROUTE_PHOTO[route.slug]} width={960} className="h-36 rounded-lg" />}
             <RouteFacts r={route} />
             <div className="grid gap-3 sm:grid-cols-2">
               <Field label={t('risk.experience')}>

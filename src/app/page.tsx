@@ -3,6 +3,8 @@ import Link from 'next/link';
 import { useApp } from '@/components/AppProvider';
 import { ElevationProfile } from '@/components/ElevationProfile';
 import { Icon, type IconName } from '@/components/Icon';
+import { PhotoFigure } from '@/components/PhotoFigure';
+import { PHOTOS } from '@/lib/photos';
 import type { Tri } from '@/lib/i18n';
 
 const STEPS: { href: string; icon: IconName; title: Tri; text: Tri }[] = [
@@ -39,6 +41,22 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Места, куда чаще всего ходят из города */}
+      <section className="mx-auto max-w-6xl px-4 pt-16 sm:px-6 sm:pt-24">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <h2 className="max-w-[26ch] font-display text-2xl font-bold leading-tight sm:text-3xl">
+            {{ ru: 'Куда идут из Алматы в выходные', kk: 'Демалыста Алматыдан қайда барады', en: 'Where Almaty heads on weekends' }[lang]}
+          </h2>
+          <Link href="/map" className="inline-flex items-center gap-2 text-sm font-semibold text-glacier-300 hover:text-glacier-200"><Icon name="map" size={18} /> {{ ru: 'Открыть карту маршрутов', kk: 'Маршрут картасын ашу', en: 'Open the route map' }[lang]}</Link>
+        </div>
+        <div className="mt-8 grid auto-rows-[180px] grid-cols-2 gap-3 sm:auto-rows-[220px] lg:grid-cols-4">
+          <PhotoFigure photo={PHOTOS.bao} width={1920} className="col-span-2 row-span-2 rounded-panel" />
+          <PhotoFigure photo={PHOTOS.kokZhailau} className="col-span-2 rounded-panel" />
+          <PhotoFigure photo={PHOTOS.medeu} width={960} className="rounded-panel" />
+          <PhotoFigure photo={PHOTOS.shymbulak} width={960} className="rounded-panel" />
+        </div>
+      </section>
+
       {/* Последовательность подготовки — здесь нумерация отражает реальный порядок действий */}
       <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
         <h2 className="max-w-[24ch] font-display text-2xl font-bold leading-tight sm:text-3xl">
@@ -62,19 +80,15 @@ export default function Home() {
 
       {/* Тренировка и помощник — асимметричная пара */}
       <section className="mx-auto grid max-w-6xl gap-4 px-4 sm:px-6 lg:grid-cols-[1.5fr_1fr]">
-        <Link href="/simulator" className="group relative overflow-hidden rounded-panel border border-white/[0.08] bg-forest-800 p-7 sm:p-9">
-          <svg className="absolute -right-10 bottom-0 h-56 w-[28rem] text-forest-600" viewBox="0 0 400 200" aria-hidden>
-            <path d="M0 200 90 90l40 50 70-110 60 80 40-40 100 130Z" fill="currentColor" />
-            <path d="M200 30l-18 28 18-8 16 10Z" fill="#f3f6f5" />
-            <circle cx="132" cy="146" r="7" fill="#3dd6c3" />
-            <path d="M132 146c30-10 50-40 70-70" stroke="#3dd6c3" strokeWidth="2" strokeDasharray="4 6" fill="none" />
-          </svg>
-          <div className="relative max-w-[34ch]">
+        <div className="relative min-h-[320px] overflow-hidden rounded-panel border border-white/[0.08]">
+          <div className="absolute inset-0"><PhotoFigure photo={PHOTOS.talgar} showCaption={false} className="h-full" /></div>
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-forest-950/95 via-forest-950/70 to-transparent" />
+          <div className="pointer-events-none relative max-w-[34ch] p-7 sm:p-9 [&_a]:pointer-events-auto">
             <h2 className="font-display text-2xl font-bold leading-tight">{{ ru: 'Отработайте решения до того, как они понадобятся', kk: 'Шешімдерді қажет болмай тұрып жаттықтырыңыз', en: 'Practise decisions before you need them' }[lang]}</h2>
             <p className="mt-3 text-graphite-300">{{ ru: 'Гроза на гребне, темнота, травма друга — 3D-симулятор с разбором ошибок.', kk: 'Жотадағы найзағай, қараңғылық, достың жарақаты — қателерді талдайтын 3D симулятор.', en: 'A storm on the ridge, nightfall, a friend’s injury — a 3D simulator that explains your mistakes.' }[lang]}</p>
-            <span className="mt-6 inline-flex items-center gap-2 font-semibold text-glacier-300 group-hover:text-glacier-200"><Icon name="cube" size={18} /> {t('sim.start')}</span>
+            <Link href="/simulator" className="mt-6 inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-glacier-400 px-5 font-semibold text-forest-950 hover:bg-glacier-300"><Icon name="cube" size={18} /> {t('sim.start')}</Link>
           </div>
-        </Link>
+        </div>
         <Link href="/assistant" className="group flex flex-col justify-between rounded-panel border border-white/[0.08] p-7 hover:border-glacier-400/40">
           <div>
             <Icon name="chat" size={26} className="text-glacier-400" />

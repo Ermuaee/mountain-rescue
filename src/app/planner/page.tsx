@@ -3,6 +3,8 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { useApp } from '@/components/AppProvider';
 import { RouteFacts } from '@/components/RouteFacts';
+import { PhotoFigure } from '@/components/PhotoFigure';
+import { ROUTE_PHOTO } from '@/lib/photos';
 import { Button, Card, DataBadge, Field, Page, inputCls } from '@/components/ui';
 import { useRoutes } from '@/components/useRoutes';
 import { assessRisk, EQUIPMENT, LEVEL_COLORS, type Equipment, type RiskResult } from '@/lib/risk';
@@ -94,7 +96,8 @@ export default function PlannerPage() {
             </Card>
           )}
           {list?.map((c, i) => (
-            <Card key={c.route.slug} className={c.fits ? '' : 'opacity-60'}>
+            <Card key={c.route.slug} className={`overflow-hidden ${c.fits ? '' : 'opacity-60'}`}>
+              {ROUTE_PHOTO[c.route.slug] && <PhotoFigure photo={ROUTE_PHOTO[c.route.slug]} width={960} showCaption={false} className="-mx-5 -mt-5 mb-5 h-40 sm:-mx-6 sm:-mt-6" />}
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
                   <h3 className="font-display text-lg font-bold">{i + 1}. {routeName(c.route, lang)}</h3>

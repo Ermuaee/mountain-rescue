@@ -5,6 +5,8 @@ import { useApp } from '@/components/AppProvider';
 import { Button, Card, ErrorBox, Field, Page, inputCls } from '@/components/ui';
 import { supabase, supabaseConfigured } from '@/lib/supabase';
 import { grantAchievement } from '@/lib/store';
+import { PhotoFigure } from '@/components/PhotoFigure';
+import { PHOTOS } from '@/lib/photos';
 
 export default function AuthPage() {
   const { t, enterDemo, refreshProfile } = useApp();
@@ -69,6 +71,7 @@ export default function AuthPage() {
           </Card>
         )}
         <Card className="text-sm text-graphite-300">
+          <PhotoFigure photo={PHOTOS.bao} width={960} className="-mx-5 -mt-5 mb-5 h-48 rounded-t-panel sm:-mx-6 sm:-mt-6" />
           <p>{t('common.disclaimer')}</p>
           {supabaseConfigured && (
             <div className="mt-4 border-t border-white/10 pt-4">

@@ -4,6 +4,8 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { useApp } from '@/components/AppProvider';
 import { RouteFacts } from '@/components/RouteFacts';
+import { PhotoFigure } from '@/components/PhotoFigure';
+import { ROUTE_PHOTO } from '@/lib/photos';
 import { Button, Card, DataBadge, Page } from '@/components/ui';
 import { useRoutes } from '@/components/useRoutes';
 import { routeDesc, routeName } from '@/lib/routes';
@@ -57,7 +59,8 @@ export default function MapPage() {
           )}
           {r && (
             <Card>
-              <button onClick={() => setSelected(null)} className="mb-2 text-xs text-glacier-300 hover:underline">← {t('nav.map')}</button>
+              <button onClick={() => setSelected(null)} className="mb-3 text-xs text-glacier-300 hover:underline">← {t('nav.map')}</button>
+              {ROUTE_PHOTO[r.slug] && <PhotoFigure photo={ROUTE_PHOTO[r.slug]} width={960} showCaption={false} className="-mx-5 mb-4 h-44 sm:-mx-6" />}
               <h2 className="font-display text-xl font-bold">{routeName(r, lang)}</h2>
               <p className="mb-3 mt-1 text-sm text-graphite-300">{routeDesc(r, lang)}</p>
               <RouteFacts r={r} />

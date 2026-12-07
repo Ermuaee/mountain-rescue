@@ -85,6 +85,8 @@ create table if not exists public.routes (
   lat              double precision not null,
   lng              double precision not null,
   path             jsonb not null default '[]'::jsonb,   -- [[lat,lng], ...] схематичная линия
+  track            jsonb,                                -- отрезки трека из OpenStreetMap (если найден)
+  osm              jsonb,                                -- {id, name, km} — источник трека
   hazards          text[] not null default '{}',
   is_demo          boolean not null default true,
   is_published     boolean not null default true,

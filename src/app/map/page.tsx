@@ -55,7 +55,7 @@ export default function MapPage() {
 
   return (
     <Page title={t('nav.map')} badge={<DataBadge kind="demo" />}
-      subtitle={{ ru: 'Маркеры и пунктирные линии — схематичные демо-данные с примерными координатами, а не официальные GPS-треки. Подложка — OpenStreetMap.', kk: 'Белгілер мен үзік сызықтар — шамамен алынған координаталары бар сызбалық демо деректер, ресми GPS-тректер емес. Негіз — OpenStreetMap.', en: 'Markers and dashed lines are schematic demo data with approximate coordinates, not official GPS tracks. Base map: OpenStreetMap.' }[lang]}>
+      subtitle={{ ru: 'Сплошные линии — настоящие треки из OpenStreetMap, пунктир — схематичные линии там, где трека нет. Высоты, сложность и время — ориентировочные оценки, это не навигация.', kk: 'Тұтас сызықтар — OpenStreetMap-тан алынған нақты тректер, үзік сызық — трек жоқ жердегі сызбалық сызықтар. Биіктік, күрделілік және уақыт — шамамен алынған бағалар, бұл навигация емес.', en: 'Solid lines are real OpenStreetMap tracks; dashed lines are schematic where no track exists. Elevations, difficulty and time are approximate estimates, not navigation.' }[lang]}>
       <div className="grid gap-4 lg:grid-cols-[1fr_360px]">
         <div className="overflow-hidden rounded-panel ring-1 ring-white/10">
           <MapView routes={routes} selected={selected} onSelect={setSelected} names={(x) => routeName(x, lang)} />

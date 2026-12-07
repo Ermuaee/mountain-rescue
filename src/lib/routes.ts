@@ -14,6 +14,9 @@ export type Route = {
   lat: number; lng: number;
   path: [number, number][];
   hazards: string[];
+  /** Настоящий трек из OpenStreetMap (отрезки линий), если найден */
+  track?: [number, number][][];
+  osm?: { id: number; name: string; km: number };
   is_demo: boolean;
   is_published?: boolean;
 };

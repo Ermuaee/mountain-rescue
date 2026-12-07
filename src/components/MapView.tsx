@@ -27,7 +27,9 @@ export default function MapView({ routes, selected, onSelect, names, userPos }: 
         const active = r.slug === selected;
         return (
           <Fragment key={r.slug}>
-            {r.path?.length > 1 && <Polyline positions={r.path} pathOptions={{ color, weight: active ? 6 : 3, dashArray: '6 6', opacity: active ? 1 : 0.7 }} eventHandlers={{ click: () => onSelect(r.slug) }} />}
+            {r.track?.length
+              ? <Polyline positions={r.track} pathOptions={{ color, weight: active ? 6 : 3.5, opacity: active ? 1 : 0.85 }} eventHandlers={{ click: () => onSelect(r.slug) }} />
+              : r.path?.length > 1 && <Polyline positions={r.path} pathOptions={{ color, weight: active ? 6 : 3, dashArray: '6 6', opacity: active ? 1 : 0.7 }} eventHandlers={{ click: () => onSelect(r.slug) }} />}
             <CircleMarker center={[r.lat, r.lng]} radius={active ? 10 : 7} pathOptions={{ color: '#fff', weight: 2, fillColor: color, fillOpacity: 1 }} eventHandlers={{ click: () => onSelect(r.slug) }}>
               <Tooltip>{names(r)}</Tooltip>
               <Popup>{names(r)} · {r.difficulty}/5</Popup>

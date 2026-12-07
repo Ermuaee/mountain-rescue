@@ -14,6 +14,24 @@ import { saveTrip } from '@/lib/store';
 
 const MapView = dynamic(() => import('@/components/MapView'), { ssr: false, loading: () => <div className="h-[60vh] animate-pulse rounded-panel bg-white/5" /> });
 
+function SunsetLine({ sunset, hours }: { sunset?: string; hours: number | null }) {
+  const { lang } = useApp();
+  if (!sunset) return null;
+  // Время Open-Meteo дано в часовом поясе Алматы (UTC+5)
+  const sunsetMs = new Date(`${sunset}:00+05:00`).getTime();
+  const left = sunsetMs - Date.now();
+  const L = (ru: string, kk: string, en: string) => ({ ru, kk, en }[lang]);
+  if (left <= 0) return <p className="mt-2 font-semibold text-orange-300">{L('Солнце уже село — выходить на маршрут сегодня поздно.', 'Күн батып кетті — бүгін маршрутқа шығу кеш.', 'The sun has set — it is too late to start today.')}</p>;
+  const h = Math.floor(left / 3600_000), m = Math.floor((left % 3600_000) / 60_000);
+  const tooLate = hours != null && left / 3600_000 < hours;
+  return (
+    <p className={`mt-2 ${tooLate ? 'font-semibold text-orange-300' : 'text-graphite-300'}`}>
+      {L('Закат', 'Күн бату', 'Sunset')} {sunset.slice(11)} · {L('осталось', 'қалды', 'left')} {h} {L('ч', 'сағ', 'h')} {m} {L('мин', 'мин', 'min')}
+      {tooLate && ` — ${L('вы не успеете пройти маршрут до темноты', 'маршрутты қараңғыға дейін өтіп үлгермейсіз', 'you will not finish the route before dark')}`}
+    </p>
+  );
+}
+
 export default function MapPage() {
   const { t, lang, profile, toast } = useApp();
   const { routes, source } = useRoutes();
@@ -72,6 +90,7 @@ export default function MapPage() {
                     <div className="mb-1 flex items-center gap-2"><DataBadge kind={w.cached ? 'cached' : 'real'} /></div>
                     <p className="text-lg font-semibold">{Math.round(w.data.current.temperature_2m)}°C · {weatherLabel(w.data.current.weather_code, lang)}</p>
                     <p className="text-graphite-300">{t('weather.wind')}: {Math.round(w.data.current.wind_speed_10m)} km/h · {t('weather.gusts')}: {Math.round(w.data.current.wind_gusts_10m)} km/h</p>
+                    <SunsetLine sunset={w.data.daily.sunset?.[0]} hours={r.duration_h} />
                   </>
                 )}
               </div>
@@ -79,6 +98,7 @@ export default function MapPage() {
                 <Link href={`/risk?route=${r.slug}`} className="rounded-lg bg-glacier-400 px-4 py-2.5 text-sm font-semibold text-forest-950">{t('risk.calc')}</Link>
                 <Link href={`/weather?route=${r.slug}`} className="rounded-lg bg-white/10 px-4 py-2.5 text-sm font-semibold ring-1 ring-white/15">{t('nav.weather')}</Link>
                 <Button variant="ghost" onClick={add}>{t('plan.add')}</Button>
+                <Link href="/return" className="rounded-lg border border-white/15 px-4 py-2.5 text-sm font-semibold">{t('nav.return')}</Link>
               </div>
             </Card>
           )}

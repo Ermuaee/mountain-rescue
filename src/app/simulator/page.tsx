@@ -165,7 +165,10 @@ export default function SimulatorPage() {
                 )}
                 <p className="mt-3 text-xs text-graphite-500">{t('ai.limits')}</p>
               </div>
-              <Button onClick={start} className="mt-4 w-full">{t('sim.again')}</Button>
+              <div className="mt-4 grid gap-2 sm:grid-cols-2">
+                <Button onClick={start}>{t('sim.again')}</Button>
+                <a href="/test" className="inline-flex min-h-[42px] items-center justify-center rounded-lg border border-white/15 px-4 text-sm font-semibold hover:border-glacier-400/60">{{ ru: 'Пройти тест «после»', kk: '«Кейінгі» тесттен өту', en: 'Take the post-test' }[lang]}</a>
+              </div>
             </Card>
           </div>
         )}

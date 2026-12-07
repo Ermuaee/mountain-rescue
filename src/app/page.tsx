@@ -78,6 +78,23 @@ export default function Home() {
         </ol>
       </section>
 
+      <section className="mx-auto mb-16 grid max-w-6xl gap-4 px-4 sm:px-6 md:grid-cols-2">
+        <Link href="/return" className="flex items-start gap-4 rounded-panel border border-white/[0.08] p-6 hover:border-glacier-400/40">
+          <Icon name="pin" size={26} className="mt-1 shrink-0 text-glacier-400" />
+          <div>
+            <h3 className="font-semibold">{t('nav.return')}</h3>
+            <p className="mt-1 text-sm text-graphite-300">{{ ru: 'Сообщите близким, когда вернётесь, и поставьте напоминание в календарь. Если не отметитесь — они будут знать, что делать.', kk: 'Жақындарыңызға қашан оралатыныңызды айтып, күнтізбеге еске салғыш қойыңыз. Белгі қоймасаңыз — олар не істеу керегін біледі.', en: 'Tell family when you will be back and set a calendar reminder. If you do not check in, they will know what to do.' }[lang]}</p>
+          </div>
+        </Link>
+        <Link href="/test" className="flex items-start gap-4 rounded-panel border border-white/[0.08] p-6 hover:border-glacier-400/40">
+          <Icon name="gauge" size={26} className="mt-1 shrink-0 text-glacier-400" />
+          <div>
+            <h3 className="font-semibold">{{ ru: 'Участвуйте в исследовании', kk: 'Зерттеуге қатысыңыз', en: 'Take part in the study' }[lang]}</h3>
+            <p className="mt-1 text-sm text-graphite-300">{{ ru: 'Тест из 10 вопросов до и после симулятора и короткая анкета. Ответы анонимные.', kk: 'Симулятордан бұрын және кейін 10 сұрақтық тест және қысқа сауалнама. Жауаптар жасырын.', en: 'A 10-question test before and after the simulator, plus a short survey. Answers are anonymous.' }[lang]}</p>
+          </div>
+        </Link>
+      </section>
+
       {/* Тренировка и помощник — асимметричная пара */}
       <section className="mx-auto grid max-w-6xl gap-4 px-4 sm:px-6 lg:grid-cols-[1.5fr_1fr]">
         <div className="relative min-h-[320px] overflow-hidden rounded-panel border border-white/[0.08]">

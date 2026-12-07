@@ -21,6 +21,10 @@ const D = {
   'nav.dashboard': { ru: 'Кабинет', kk: 'Кабинет', en: 'Dashboard' },
   'nav.admin': { ru: 'Админ', kk: 'Әкімші', en: 'Admin' },
   'nav.offline': { ru: 'Офлайн-инструкции', kk: 'Офлайн нұсқаулар', en: 'Offline guide' },
+  'nav.return': { ru: 'Таймер возвращения', kk: 'Оралу таймері', en: 'Return timer' },
+  'nav.test': { ru: 'Тест знаний', kk: 'Білім тесті', en: 'Knowledge test' },
+  'nav.survey': { ru: 'Анкета', kk: 'Сауалнама', en: 'Survey' },
+  'nav.results': { ru: 'Результаты исследования', kk: 'Зерттеу нәтижелері', en: 'Study results' },
   'nav.login': { ru: 'Войти', kk: 'Кіру', en: 'Sign in' },
   'nav.logout': { ru: 'Выйти', kk: 'Шығу', en: 'Sign out' },
 

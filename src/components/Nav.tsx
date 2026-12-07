@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react';
 import { LANGS, type DictKey } from '@/lib/i18n';
 import { useApp } from './AppProvider';
 import { Icon, Logo, type IconName } from './Icon';
+import { loadPlan } from '@/lib/returnPlan';
 
 const LINKS: { href: string; key: DictKey; icon: IconName }[] = [
   { href: '/planner', key: 'nav.planner', icon: 'compass' },
@@ -28,6 +29,11 @@ export function Nav() {
   const path = usePathname();
   const [open, setOpen] = useState(false);
   useEffect(() => setOpen(false), [path]);
+  const [overdue, setOverdue] = useState(false);
+  useEffect(() => {
+    const check = () => { const p = loadPlan(); setOverdue(!!p && new Date(p.returnAt).getTime() < Date.now()); };
+    check(); const id = setInterval(check, 60_000); return () => clearInterval(id);
+  }, [path]);
 
   return (
     <>
@@ -36,6 +42,11 @@ export function Nav() {
           <div className="bg-amber-300 px-4 py-1.5 text-center text-xs font-medium text-forest-950">
             {t('common.offline')} <Link href="/offline" className="underline">{t('nav.offline')}</Link>
           </div>
+        )}
+        {overdue && path !== '/return' && (
+          <Link href="/return" className="block bg-signal px-4 py-2 text-center text-sm font-semibold text-white">
+            {{ ru: 'Контрольное время возвращения прошло. Отметьтесь, что вы в порядке', kk: 'Оралудың бақылау уақыты өтті. Бәрі жақсы екенін белгілеңіз', en: 'Your return deadline has passed. Check in that you are OK' }[lang]}
+          </Link>
         )}
         <nav className="mx-auto flex h-16 max-w-6xl items-center gap-2 px-4 sm:px-6" aria-label="Main">
           <Link href="/" className="mr-3 flex items-center gap-2.5">
@@ -89,7 +100,7 @@ export function Nav() {
               ))}
             </div>
             <div className="grid grid-cols-2 gap-1">
-              {[...LINKS, { href: '/dashboard', key: 'nav.dashboard' as DictKey, icon: 'user' as IconName }, { href: '/offline', key: 'nav.offline' as DictKey, icon: 'book' as IconName }]
+              {[...LINKS, { href: '/dashboard', key: 'nav.dashboard' as DictKey, icon: 'user' as IconName }, { href: '/offline', key: 'nav.offline' as DictKey, icon: 'book' as IconName }, { href: '/return', key: 'nav.return' as DictKey, icon: 'pin' as IconName }, { href: '/test', key: 'nav.test' as DictKey, icon: 'gauge' as IconName }, { href: '/results', key: 'nav.results' as DictKey, icon: 'gauge' as IconName }]
                 .concat(profile?.role === 'admin' ? [{ href: '/admin', key: 'nav.admin' as DictKey, icon: 'gauge' as IconName }] : [])
                 .map((l) => (
                   <Link key={l.href} href={l.href} className={`flex items-center gap-2 rounded-lg px-3 py-3 text-sm ${path === l.href ? 'bg-white/[0.06] text-glacier-300' : 'text-graphite-300'}`}>
@@ -138,6 +149,10 @@ export function Footer() {
         </div>
         <div className="flex flex-col gap-2">
           <Link href="/offline" className="hover:text-snow">{t('nav.offline')}</Link>
+          <Link href="/return" className="hover:text-snow">{t('nav.return')}</Link>
+          <Link href="/test" className="hover:text-snow">{t('nav.test')}</Link>
+          <Link href="/survey" className="hover:text-snow">{t('nav.survey')}</Link>
+          <Link href="/results" className="hover:text-snow">{t('nav.results')}</Link>
           <Link href="/dashboard" className="hover:text-snow">{t('nav.dashboard')}</Link>
           {profile?.role === 'admin' && <Link href="/admin" className="hover:text-snow">{t('nav.admin')}</Link>}
           <a href="https://open-meteo.com/" target="_blank" rel="noreferrer" className="hover:text-snow">Open-Meteo</a>
